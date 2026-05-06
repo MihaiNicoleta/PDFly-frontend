@@ -1,4 +1,4 @@
-import { PDFDocument } from 'pdf-lib'
+import { PDFDocument, degrees } from 'pdf-lib'
 
 export function generateId() {
   return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`
@@ -60,4 +60,18 @@ export function downloadBytes(bytes: Uint8Array, filename: string) {
   link.click()
   link.remove()
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+export async function rotatePdf(file: File, rotation: 90 | 180 | 270): Promise<Uint8Array> {
+  const bytes = await file.arrayBuffer()
+  const pdfDoc = await PDFDocument.load(bytes)
+
+  const pages = pdfDoc.getPages()
+
+  pages.forEach(page => {
+    const currentRotation = page.getRotation().angle
+    page.setRotation(degrees((currentRotation + rotation) % 360))
+  })
+
+  return pdfDoc.save()
 }

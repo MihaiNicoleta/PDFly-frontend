@@ -43,7 +43,7 @@ export default function UploadZone({ onUpload, className = '', compact = false }
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop: (files) => files[0] && handleFile(files[0]),
-    accept: { 'application/pdf': ['.pdf'] },
+    accept: { 'application/pdf,image/png,image/jpeg,image/jpg': ['.pdf'] },
     maxFiles: 1,
     disabled: isLoading,
   })
@@ -82,10 +82,10 @@ export default function UploadZone({ onUpload, className = '', compact = false }
         }
       </div>
       <h3 className="font-display text-lg font-semibold mb-2">
-        {isLoading ? 'Loading your PDF...' : isDragActive ? 'Drop it here!' : 'Upload a PDF to get started'}
+        {isLoading ? 'Loading your PDF...' : isDragActive ? 'Drop it here!' : 'Upload a file to get started'}
       </h3>
       <p className="text-sm text-[#6B6B67] mb-4">
-        {isLoading ? 'Reading page count and metadata...' : 'Drag & drop or click to browse — PDF files up to 50 MB'}
+        {isLoading ? 'Reading page count and metadata...' : 'Drag & drop or click to browse — PDF, JPG or PNG files up to 50 MB'}
       </p>
       {!isLoading && (
         <span className="inline-block bg-primary text-white text-sm font-medium px-5 py-2 rounded-lg">

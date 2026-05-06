@@ -5,7 +5,7 @@ import { Download, ArrowLeft, Plus, Trash2, Lock, Eye, EyeOff } from 'lucide-rea
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
-import { mergePdfs, splitPdf, downloadBytes, formatBytes } from '@/lib/pdfUtils'
+import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf } from '@/lib/pdfUtils'
 import { compressPdf, convertPdf, protectPdf, extractTextWithOcr } from '@/services/pdfApi'
 import { getFileFromUrl, downloadBlob } from '@/services/fileHelpers'
 
@@ -13,11 +13,42 @@ const TOOL_META: Record<string, { title: string; desc: string; emoji: string }> 
   compress: { title: 'Compress PDF', desc: 'Reduce file size while preserving quality.', emoji: '🗜️' },
   merge: { title: 'Merge PDFs', desc: 'Combine multiple PDF files into one.', emoji: '🔀' },
   split: { title: 'Split PDF', desc: 'Extract pages or ranges into separate files.', emoji: '✂️' },
-  convert: { title: 'Convert PDF', desc: 'Convert PDF pages to JPG or PNG.', emoji: '🔄' },
+  convert: { title: 'Convert File', desc: 'Convert PDF to images or images to PDF.', emoji: '🔄' },
   ocr: { title: 'OCR', desc: 'Extract text from scanned documents with AI.', emoji: '🔍' },
   protect: { title: 'Protect PDF', desc: 'Password-encrypt your PDF document.', emoji: '🔒' },
   sign: { title: 'Sign PDF', desc: 'Apply a digital signature to your PDF.', emoji: '✍️' },
   edit: { title: 'PDF Editor', desc: 'Edit, annotate and modify your PDF.', emoji: '✏️' },
+}
+
+function getFileExtension(name: string) {
+  return name.split('.').pop()?.toLowerCase() || ''
+}
+
+function isImageFile(file: File) {
+  const ext = getFileExtension(file.name)
+  return file.type.startsWith('image/') || ['jpg', 'jpeg', 'png'].includes(ext)
+}
+
+function isPdfFile(file: File) {
+  return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+}
+
+function normalizeImageFile(file: File) {
+  const ext = getFileExtension(file.name)
+
+  if (file.type) {
+    return file
+  }
+
+  if (ext === 'png') {
+    return new File([file], file.name, { type: 'image/png' })
+  }
+
+  if (ext === 'jpg' || ext === 'jpeg') {
+    return new File([file], file.name, { type: 'image/jpeg' })
+  }
+
+  return file
 }
 
 export default function ToolPage() {
@@ -44,6 +75,17 @@ export default function ToolPage() {
     setUploadedFiles(prev => tool === 'merge' ? [...prev, fileId] : [fileId])
     setDone(false)
     setOcrResult('')
+
+    if (tool === 'convert') {
+      const uploaded = files.find(f => f.id === fileId)
+      const name = uploaded?.name.toLowerCase() || ''
+
+      if (name.endsWith('.jpg') || name.endsWith('.jpeg') || name.endsWith('.png')) {
+        setConvertFormat('pdf')
+      } else {
+        setConvertFormat('jpg')
+      }
+    }
   }
 
   async function fileFromLoaded(index = 0) {
@@ -58,7 +100,7 @@ export default function ToolPage() {
 
   async function handleProcess() {
     if (loadedFiles.length === 0) {
-      addToast('error', 'Upload a PDF first.')
+      addToast('error', 'Upload a file first.')
       return
     }
 
@@ -78,6 +120,7 @@ export default function ToolPage() {
 
       } else if (tool === 'split') {
         const file = await fileFromLoaded()
+
         const results = await splitPdf(file, [
           { start: splitRange.start, end: splitRange.end },
         ])
@@ -90,6 +133,7 @@ export default function ToolPage() {
         const file = await fileFromLoaded()
 
         addToast('info', 'Compressing PDF...')
+
         const blob = await compressPdf(file)
 
         downloadBlob(blob, `compressed_${file.name}`)
@@ -97,31 +141,57 @@ export default function ToolPage() {
         setDone(true)
 
       } else if (tool === 'convert') {
-        if (!['jpg', 'png'].includes(convertFormat)) {
-          addToast('error', 'For now, conversion supports only JPG and PNG.')
+        const rawFile = await fileFromLoaded()
+
+        if (convertFormat === 'pdf') {
+          if (!isImageFile(rawFile)) {
+            addToast('error', 'Upload a JPG or PNG image to convert it to PDF.')
+            return
+          }
+
+          const imageFile = normalizeImageFile(rawFile)
+
+          addToast('info', 'Converting image to PDF...')
+
+          const bytes = await imagesToPdf([imageFile])
+          const outputName = `${imageFile.name.replace(/\.[^/.]+$/, '')}.pdf`
+
+          downloadBytes(bytes, outputName)
+
+          addToast('success', 'Image converted to PDF successfully!')
+          setDone(true)
           return
         }
 
-        const file = await fileFromLoaded()
+        if (!['jpg', 'png'].includes(convertFormat)) {
+          addToast('error', 'Unsupported conversion format.')
+          return
+        }
+
+        if (!isPdfFile(rawFile)) {
+          addToast('error', 'Upload a PDF to convert it to JPG or PNG.')
+          return
+        }
 
         addToast('info', `Converting PDF to ${convertFormat.toUpperCase()}...`)
-        const blob = await convertPdf(file, convertFormat)
 
-        downloadBlob(blob, `${file.name.replace(/\.pdf$/i, '')}_${convertFormat}.zip`)
+        const blob = await convertPdf(rawFile, convertFormat)
+
+        downloadBlob(blob, `${rawFile.name.replace(/\.pdf$/i, '')}_${convertFormat}.zip`)
         addToast('success', 'PDF converted successfully')
         setDone(true)
 
       } else if (tool === 'ocr') {
-          const file = await fileFromLoaded()
+        const file = await fileFromLoaded()
 
-          addToast('info', 'Running OCR... This may take a few seconds.')
+        addToast('info', 'Running OCR... This may take a few seconds.')
 
-          const extractedText = await extractTextWithOcr(file)
+        const extractedText = await extractTextWithOcr(file)
 
-          setOcrResult(extractedText)
+        setOcrResult(extractedText)
 
-          addToast('success', 'OCR complete!')
-          setDone(true)
+        addToast('success', 'OCR complete!')
+        setDone(true)
 
       } else if (tool === 'protect') {
         if (!password.trim()) {
@@ -188,12 +258,13 @@ export default function ToolPage() {
             <div className="bg-white border border-black/10 rounded-2xl p-4 mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-primary-light rounded-xl flex items-center justify-center text-lg">
-                  📄
+                  {loadedFiles[0].name.match(/\.(jpg|jpeg|png)$/i) ? '🖼️' : '📄'}
                 </div>
                 <div>
                   <p className="text-sm font-medium">{loadedFiles[0].name}</p>
                   <p className="text-xs text-[#6B6B67]">
-                    {formatBytes(loadedFiles[0].size)} · {loadedFiles[0].pageCount} pages
+                    {formatBytes(loadedFiles[0].size)}
+                    {loadedFiles[0].pageCount ? ` · ${loadedFiles[0].pageCount} pages` : ''}
                   </p>
                 </div>
               </div>
@@ -349,8 +420,8 @@ export default function ToolPage() {
               <div>
                 <p className="text-sm font-medium mb-3">Convert to format</p>
 
-                <div className="grid grid-cols-2 gap-2">
-                  {['jpg', 'png'].map(format => (
+                <div className="grid grid-cols-3 gap-2">
+                  {['jpg', 'png', 'pdf'].map(format => (
                     <button
                       key={format}
                       onClick={() => setConvertFormat(format)}
@@ -366,7 +437,9 @@ export default function ToolPage() {
                 </div>
 
                 <div className="mt-4 bg-primary-light rounded-xl p-3 text-xs text-primary-dark">
-                  Converts each PDF page into an image and downloads a ZIP file.
+                  {convertFormat === 'pdf'
+                    ? 'Convert a JPG or PNG image into a PDF in your browser.'
+                    : 'Convert this PDF into images. The result downloads as a ZIP.'}
                 </div>
               </div>
             )}

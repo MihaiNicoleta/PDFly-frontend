@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply font-sans bg-bg text-[#1A1A18] antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-medium rounded-lg px-4 py-2 text-sm
+           transition-all duration-150 hover:bg-primary-dark active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply border border-black/[0.18] rounded-lg px-4 py-2 text-sm bg-transparent
+           transition-all duration-150 hover:bg-black/[0.04] active:scale-[0.98];
+  }
+
+  .card {
+    @apply bg-surface border border-black/10 rounded-xl shadow-sm;
+  }
+
+  .tool-btn {
+    @apply flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] text-[#6B6B67]
+           cursor-pointer transition-all duration-150 hover:bg-black/[0.04] w-full text-left;
+  }
+
+  .tool-btn.active {
+    @apply bg-primary-light text-primary-dark font-medium;
+  }
+
+  .panel {
+    @apply border border-black/10 rounded-xl overflow-hidden;
+  }
+
+  .panel-head {
+    @apply px-3 py-2 bg-bg text-xs font-medium text-[#6B6B67]
+           border-b border-black/10 flex justify-between items-center;
+  }
+
+  .panel-body {
+    @apply p-3 flex flex-col gap-2;
+  }
+
+  .input-field {
+    @apply w-full bg-bg border border-black/10 rounded-lg px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
+           transition-all duration-150;
+  }
+
+  .badge {
+    @apply text-[10px] font-semibold px-2 py-0.5 rounded-full;
+  }
+
+  .badge-green { @apply bg-primary-light text-primary-dark; }
+  .badge-amber { @apply bg-warn text-[#7A5500]; }
+  .badge-blue  { @apply bg-blue-50 text-blue-700; }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-primary mb-3;
+  }
+
+  .upload-zone {
+    @apply border-2 border-dashed border-black/20 rounded-2xl p-10 text-center
+           cursor-pointer transition-all duration-200
+           hover:border-primary hover:bg-primary-light/30;
+  }
+
+  .upload-zone.drag-over {
+    @apply border-primary bg-primary-light/50 scale-[1.01];
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
+}

@@ -1,73 +1,283 @@
-# React + TypeScript + Vite
+# PDFly Frontend — README.md
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+```md
+# PDFly Frontend
 
-Currently, two official plugins are available:
+React/Vite frontend for PDFly, a modern PDF tools web application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The frontend is responsible for:
 
-## React Compiler
+- browser-side PDF processing
+- PDF editing UI
+- uploads
+- annotations
+- signatures
+- lightweight PDF operations
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+# Technologies Used
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Core Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Zustand
+- React Router
+- Framer Motion
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## PDF Libraries
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- pdf-lib
+- PDF.js
+
+## UI Libraries
+
+- Lucide React
+- Framer Motion
+
+---
+
+# Main Features
+
+## Browser-side PDF Tools
+
+These tools run fully in the browser:
+
+- Merge PDF
+- Split PDF
+- Image to PDF
+- Rotate pages
+- Add images
+- Add text
+- Sticky notes
+- Draw annotations
+- Shapes
+- Signatures
+
+## Backend-connected Tools
+
+These tools connect to the Spring Boot backend:
+
+- Compress PDF
+- OCR
+- PDF to image conversion
+- Password protection
+
+---
+
+# PDF Editor Features
+
+The editor supports:
+
+- text annotations
+- sticky notes
+- free drawing
+- highlights
+- shapes
+- signatures
+- image placement
+- resize
+- drag & drop movement
+- page rotation
+
+---
+
+# Browser-side Processing Philosophy
+
+The frontend was intentionally designed to process as much as possible directly in the browser.
+
+Benefits:
+
+- lower hosting costs
+- faster operations
+- better privacy
+- reduced backend load
+- scalable architecture
+
+---
+
+# PDF Libraries
+
+## pdf-lib
+
+Used for:
+
+- merge PDFs
+- split PDFs
+- image to PDF
+- page manipulation
+- browser-side processing
+
+## PDF.js
+
+Used for:
+
+- rendering PDF pages
+- PDF editor previews
+- page navigation
+
+---
+
+# State Management
+
+The project uses Zustand for:
+
+- uploaded file state
+- toast notifications
+- editor state
+- global UI state
+
+---
+
+# Local Development
+
+## Install Dependencies
+
+```bash
+npm install
+````
+
+## Run Development Server
+
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Frontend runs on:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```txt
+http://localhost:5173
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+# Production Build
+
+## Build
+
+```bash
+npm run build
+```
+
+## Preview
+
+```bash
+npm run preview
+```
+
+---
+
+# Environment Variables
+
+## Local Development
+
+```env
+VITE_API_URL=http://localhost:8080
+```
+
+## Production
+
+```env
+VITE_API_URL=https://pdfly-backend.whitesky-81dfccf0.northeurope.azurecontainerapps.io
+```
+
+---
+
+# Frontend Deployment
+
+Recommended deployment:
+
+* Azure Static Web Apps
+
+The frontend communicates with the backend through REST APIs.
+
+---
+
+# Project Structure
+
+```txt
+src/
+├─ components/
+│  ├─ editor/
+│  ├─ layout/
+│  └─ ui/
+├─ lib/
+│  └─ pdfUtils.ts
+├─ pages/
+│  ├─ ToolPage.tsx
+│  └─ EditorPage.tsx
+├─ services/
+│  ├─ pdfApi.ts
+│  └─ fileHelpers.ts
+└─ store/
+   └─ usePdflyStore.ts
+```
+
+---
+
+# UI / Design
+
+The UI focuses on:
+
+* modern minimal design
+* smooth animations
+* lightweight interactions
+* responsive layout
+* clean editor experience
+
+Built using:
+
+* Tailwind CSS
+* Framer Motion
+* Lucide icons
+
+---
+
+# Architecture Overview
+
+```txt
+Frontend (React/Vite)
+↓
+Browser-side PDF processing
+↓
+Backend API (Spring Boot)
+↓
+Docker Container
+↓
+Azure Container Apps
+```
+
+---
+
+# Future Improvements
+
+Potential future improvements:
+
+* authentication
+* Stripe subscriptions
+* cloud storage
+* AI summarization
+* collaborative editing
+* PDF to DOCX conversion
+* analytics
+* ads integration
+* multi-language support
+
+---
+
+# Project Goal
+
+PDFly aims to provide:
+
+* fast PDF tools
+* low-cost infrastructure
+* browser-first architecture
+* scalable cloud deployment
+* modern editing experience
+
+while minimizing backend resource usage whenever possible.
+
 ```

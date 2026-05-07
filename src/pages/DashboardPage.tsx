@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  FileText, Layers, Scissors, Archive, RefreshCw,
+  FileText,Droplets , Layers, Scissors, Archive, RefreshCw,
   ScanText, Lock, PenTool, Trash2, Edit3, Search
 } from 'lucide-react'
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
 import { formatBytes } from '@/lib/pdfUtils'
+import { desc, title } from 'framer-motion/client'
 
 const SIDEBAR_TOOLS = [
   { id: 'all', icon: '📁', label: 'All files' },
@@ -20,6 +21,7 @@ const SIDEBAR_TOOLS = [
   { id: 'ocr', icon: <ScanText size={13}/>, label: 'OCR', badge: 'AI' },
   { id: 'protect', icon: <Lock size={13}/>, label: 'Protect', badge: 'New' },
   { id: 'sign', icon: <PenTool size={13}/>, label: 'Sign', badge: 'New' },
+  { id: 'watermark',title: 'Add Watermark',desc: 'Add text watermark to your PDF pages.',icon: Droplets,badge: 'New', route: '/tools/watermark',}  
 ]
 
 function formatDate(d: Date) {

@@ -10,7 +10,7 @@ import {
   Undo, Redo, Save, Layers, Scissors, Archive,
   RefreshCw, ScanText, Lock, PenTool, Type,
   Highlighter, Square, MessageSquare, MousePointer,
-  Trash2, Image as ImageIcon, RotateCw, AlignLeft
+  Trash2, Image as ImageIcon, RotateCw, AlignLeft, Droplets
 } from 'lucide-react'
 import TopBar from '@/components/layout/TopBar'
 import SignaturePad from '@/components/editor/SignaturePad'
@@ -100,6 +100,7 @@ const OPERATIONS = [
   { id: 'ocr', icon: <ScanText size={13} />, label: 'OCR', route: '/tools/ocr', ai: true },
   { id: 'protect', icon: <Lock size={13} />, label: 'Protect', route: '/tools/protect' },
   { id: 'rotate', icon: <RotateCw size={13} />, label: 'Rotate', route: '/tools/rotate' },
+  {id:'watermark', icon:<Droplets size={13}/>, label:'Watermark', route:'/tools/watermark'},
 ]
 
 const HL_COLORS = [

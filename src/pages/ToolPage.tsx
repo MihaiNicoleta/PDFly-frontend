@@ -5,7 +5,7 @@ import { Download, ArrowLeft, Plus, Trash2, Lock, Eye, EyeOff } from 'lucide-rea
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
-import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf } from '@/lib/pdfUtils'
+import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf, addTextWatermark } from '@/lib/pdfUtils'
 import { compressPdf, convertPdf, protectPdf, extractTextWithOcr } from '@/services/pdfApi'
 import { getFileFromUrl, downloadBlob } from '@/services/fileHelpers'
 
@@ -18,6 +18,7 @@ const TOOL_META: Record<string, { title: string; desc: string; emoji: string }> 
   protect: { title: 'Protect PDF', desc: 'Password-encrypt your PDF document.', emoji: '🔒' },
   sign: { title: 'Sign PDF', desc: 'Apply a digital signature to your PDF.', emoji: '✍️' },
   edit: { title: 'PDF Editor', desc: 'Edit, annotate and modify your PDF.', emoji: '✏️' },
+  watermark: {title:'Add Watermark', desc: 'Add text watermark to every PDF page.', emoji:'💧'}
 }
 
 function getFileExtension(name: string) {
@@ -65,6 +66,8 @@ export default function ToolPage() {
   const [showPw, setShowPw] = useState(false)
   const [convertFormat, setConvertFormat] = useState('jpg')
   const [ocrResult, setOcrResult] = useState('')
+  const [watermarkText, setWatermarkText] = useState('CONFIDENTIAL')
+  const [watermarkOpacity, setWatermarkOpacity] = useState(0.25)
 
   const meta = TOOL_META[tool || ''] || TOOL_META.compress
   const loadedFiles = uploadedFiles
@@ -214,6 +217,31 @@ export default function ToolPage() {
         addToast('success', 'PDF protected successfully')
         setDone(true)
 
+        } else if (tool === 'watermark') {
+        const file = await fileFromLoaded()
+
+        if (!isPdfFile(file)) {
+          addToast('error', 'Upload a PDF to add watermark.')
+          return
+        }
+
+        if (!watermarkText.trim()) {
+          addToast('error', 'Enter watermark text.')
+          return
+        }
+
+        addToast('info', 'Adding watermark...')
+
+        const bytes = await addTextWatermark(file, watermarkText.trim(), {
+          opacity: watermarkOpacity,
+          fontSize: 48,
+          rotation: -35,
+        })
+
+        downloadBytes(bytes, `watermarked_${file.name}`)
+
+        addToast('success', 'Watermark added successfully!')
+        setDone(true)
       } else if (tool === 'sign') {
         navigate(`/editor/${loadedFiles[0].id}`)
 
@@ -369,6 +397,37 @@ export default function ToolPage() {
                 </div>
               </div>
             )}
+            {
+            tool === 'watermark' && (
+            <div>
+              <p className="text-sm font-medium mb-3">Watermark text</p>
+
+              <input
+                value={watermarkText}
+                onChange={event => setWatermarkText(event.target.value)}
+                placeholder="CONFIDENTIAL"
+                className="input-field mb-3"
+              />
+
+              <label className="text-xs text-[#6B6B67] mb-1 block">
+                Opacity: {Math.round(watermarkOpacity * 100)}%
+              </label>
+
+              <input
+                type="range"
+                min={0.1}
+                max={0.6}
+                step={0.05}
+                value={watermarkOpacity}
+                onChange={event => setWatermarkOpacity(Number(event.target.value))}
+                className="w-full accent-primary"
+              />
+
+              <div className="mt-4 bg-primary-light rounded-xl p-3 text-xs text-primary-dark">
+                Adds a semi-transparent text watermark to every PDF page.
+              </div>
+            </div>
+          )}
 
             {tool === 'split' && (
               <div>

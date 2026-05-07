@@ -13,7 +13,7 @@ const TOOL_META: Record<string, { title: string; desc: string; emoji: string }> 
   compress: { title: 'Compress PDF', desc: 'Reduce file size while preserving quality.', emoji: '🗜️' },
   merge: { title: 'Merge PDFs', desc: 'Combine multiple PDF files into one.', emoji: '🔀' },
   split: { title: 'Split PDF', desc: 'Extract pages or ranges into separate files.', emoji: '✂️' },
-  convert: { title: 'Convert File', desc: 'Convert PDF to images or images to PDF.', emoji: '🔄' },
+  convert: { title: 'Convert File', desc: 'Convert PDF to images, docx or images to PDF.', emoji: '🔄' },
   ocr: { title: 'OCR', desc: 'Extract text from scanned documents with AI.', emoji: '🔍' },
   protect: { title: 'Protect PDF', desc: 'Password-encrypt your PDF document.', emoji: '🔒' },
   sign: { title: 'Sign PDF', desc: 'Apply a digital signature to your PDF.', emoji: '✍️' },
@@ -443,7 +443,7 @@ export default function ToolPage() {
                 <div className="mt-4 bg-primary-light rounded-xl p-3 text-xs text-primary-dark">
                   {convertFormat === 'pdf'
                     ? 'Convert a JPG or PNG image into a PDF in your browser.'
-                    : 'Convert this PDF into images. The result downloads as a ZIP.'}
+                    : 'Convert this PDF into images or into a docx file.'}
                 </div>
               </div>
             )}

@@ -143,6 +143,7 @@ export default function ToolPage() {
       } else if (tool === 'convert') {
         const rawFile = await fileFromLoaded()
 
+        // image -> pdf
         if (convertFormat === 'pdf') {
           if (!isImageFile(rawFile)) {
             addToast('error', 'Upload a JPG or PNG image to convert it to PDF.')
@@ -163,22 +164,25 @@ export default function ToolPage() {
           return
         }
 
-        if (!['jpg', 'png'].includes(convertFormat)) {
+        if (!['jpg', 'png', 'docx'].includes(convertFormat)) {
           addToast('error', 'Unsupported conversion format.')
           return
         }
 
         if (!isPdfFile(rawFile)) {
-          addToast('error', 'Upload a PDF to convert it to JPG or PNG.')
+          addToast('error', 'Upload a PDF to convert it to JPG or PNG or DOCX.')
           return
         }
 
         addToast('info', `Converting PDF to ${convertFormat.toUpperCase()}...`)
 
         const blob = await convertPdf(rawFile, convertFormat)
-
-        downloadBlob(blob, `${rawFile.name.replace(/\.pdf$/i, '')}_${convertFormat}.zip`)
-        addToast('success', 'PDF converted successfully')
+        const outputName =
+          convertFormat === 'docx'
+            ? `${rawFile.name.replace(/\.pdf$/i, '')}.docx`
+            : `${rawFile.name.replace(/\.pdf$/i, '')}_${convertFormat}.zip`
+        downloadBlob(blob, outputName)
+        addToast('success', `PDF converted to ${convertFormat.toUpperCase()} successfully`)
         setDone(true)
 
       } else if (tool === 'ocr') {
@@ -421,7 +425,7 @@ export default function ToolPage() {
                 <p className="text-sm font-medium mb-3">Convert to format</p>
 
                 <div className="grid grid-cols-3 gap-2">
-                  {['jpg', 'png', 'pdf'].map(format => (
+                  {['jpg', 'png', 'pdf','docx'].map(format => (
                     <button
                       key={format}
                       onClick={() => setConvertFormat(format)}

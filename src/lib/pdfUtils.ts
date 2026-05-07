@@ -1,4 +1,4 @@
-import { PDFDocument, degrees } from 'pdf-lib'
+import { PDFDocument, degrees, rgb, StandardFonts } from 'pdf-lib'
 
 export function generateId() {
   return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`
@@ -94,6 +94,43 @@ export async function imagesToPdf(files: File[]): Promise<Uint8Array> {
       y: 0,
       width: image.width,
       height: image.height,
+    })
+  }
+
+  return pdfDoc.save()
+}
+
+export async function addTextWatermark(
+  file: File,
+  text: string,
+  options?: {
+    opacity?: number
+    fontSize?: number
+    rotation?: number
+  }
+): Promise<Uint8Array> {
+  const pdfDoc = await PDFDocument.load(await file.arrayBuffer(), {
+    ignoreEncryption: true,
+  })
+
+  const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
+
+  const opacity = options?.opacity ?? 0.25
+  const fontSize = options?.fontSize ?? 48
+  const rotation = options?.rotation ?? -35
+
+  for (const page of pdfDoc.getPages()) {
+    const { width, height } = page.getSize()
+    const textWidth = font.widthOfTextAtSize(text, fontSize)
+
+    page.drawText(text, {
+      x: (width - textWidth) / 2,
+      y: height / 2,
+      size: fontSize,
+      font,
+      color: rgb(0.65, 0.65, 0.65),
+      opacity,
+      rotate: degrees(rotation),
     })
   }
 

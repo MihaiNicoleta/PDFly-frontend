@@ -5,7 +5,7 @@ import { Download, ArrowLeft, Plus, Trash2, Lock, Eye, EyeOff } from 'lucide-rea
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
-import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf, addTextWatermark } from '@/lib/pdfUtils'
+import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf } from '@/lib/pdfUtils'
 import { compressPdf, convertPdf, protectPdf, extractTextWithOcr } from '@/services/pdfApi'
 import { getFileFromUrl, downloadBlob } from '@/services/fileHelpers'
 

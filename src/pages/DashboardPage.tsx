@@ -2,26 +2,25 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  FileText,Droplets , Layers, Scissors, Archive, RefreshCw,
+  FileText, Droplets, Layers, Scissors, Archive, RefreshCw,
   ScanText, Lock, PenTool, Trash2, Edit3, Search
 } from 'lucide-react'
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
 import { formatBytes } from '@/lib/pdfUtils'
-import { desc, title } from 'framer-motion/client'
 
 const SIDEBAR_TOOLS = [
   { id: 'all', icon: '📁', label: 'All files' },
-  { id: 'edit', icon: <Edit3 size={13}/>, label: 'Editor' },
-  { id: 'merge', icon: <Layers size={13}/>, label: 'Merge' },
-  { id: 'split', icon: <Scissors size={13}/>, label: 'Split' },
-  { id: 'compress', icon: <Archive size={13}/>, label: 'Compress' },
-  { id: 'convert', icon: <RefreshCw size={13}/>, label: 'Convert' },
-  { id: 'ocr', icon: <ScanText size={13}/>, label: 'OCR', badge: 'AI' },
-  { id: 'protect', icon: <Lock size={13}/>, label: 'Protect', badge: 'New' },
-  { id: 'sign', icon: <PenTool size={13}/>, label: 'Sign', badge: 'New' },
-  { id: 'watermark',title: 'Add Watermark',desc: 'Add text watermark to your PDF pages.',icon: Droplets,badge: 'New', route: '/tools/watermark',}  
+  { id: 'edit', icon: <Edit3 size={13} />, label: 'Editor' },
+  { id: 'merge', icon: <Layers size={13} />, label: 'Merge' },
+  { id: 'split', icon: <Scissors size={13} />, label: 'Split' },
+  { id: 'compress', icon: <Archive size={13} />, label: 'Compress' },
+  { id: 'convert', icon: <RefreshCw size={13} />, label: 'Convert' },
+  { id: 'ocr', icon: <ScanText size={13} />, label: 'OCR', badge: 'AI' },
+  { id: 'protect', icon: <Lock size={13} />, label: 'Protect', badge: 'New' },
+  { id: 'watermark', icon: <Droplets size={13} />, label: 'Watermark', badge: 'New' },
+  { id: 'sign', icon: <PenTool size={13} />, label: 'Sign', badge: 'New' },
 ]
 
 function formatDate(d: Date) {

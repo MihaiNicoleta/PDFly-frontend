@@ -39,7 +39,7 @@ const FEATURES = [
   { title: 'Runs in your browser', desc: 'Most operations — merge, split, annotate, sign — happen entirely in your browser using pdf-lib. No file ever leaves your device.' },
   { title: 'Privacy first', desc: 'Files sent to our server for advanced operations are deleted automatically after 2 hours. We never read your documents.' },
   { title: 'Lightning fast', desc: 'Browser-side processing means instant results for common tasks. No upload wait, no queue.' },
-  { title: 'One interface, all tools', desc: 'Stop jumping between ilovepdf, smallpdf and adobe. Every operation you need is one click away.' },
+  { title: 'One interface, all tools', desc: 'Every operation you need is one click away.' },
 ]
 
 export default function LandingPage() {
@@ -430,8 +430,8 @@ export default function LandingPage() {
         </div>
         </div>
 
-        <div className="max-w-5xl mx-auto mt-10 pt-5 border-t border-white/10 flex justify-between text-[11px]">
-          <span>© 2026 PDFEditorly. All rights reserved.</span>
+        <div className="max-w-5xl mx-auto mt-10 pt-5 border-t bord er-white/10 flex justify-between text-[11px]">
+          <span>© 2026 PDFEditorly. All rights reserved. By using PDFly, you agree to our Terms and Privacy Policy.</span>
         </div>
       </footer>
     </div>

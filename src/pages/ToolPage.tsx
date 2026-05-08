@@ -430,6 +430,39 @@ export default function ToolPage() {
 
   return (
     <div className="bg-bg min-h-screen">
+          <Helmet>
+            <title>{meta.seoTitle}</title>
+
+            <meta
+              name="description"
+              content={meta.seoDesc}
+            />
+
+            <meta
+              property="og:title"
+              content={meta.seoTitle}
+            />
+
+            <meta
+              property="og:description"
+              content={meta.seoDesc}
+            />
+
+            <meta
+              property="og:type"
+              content="website"
+            />
+
+            <meta
+              property="og:url"
+              content={`https://www.pdfeditorly.com/tools/${tool}`}
+            />
+
+            <link
+              rel="canonical"
+              href={`https://www.pdfeditorly.com/tools/${tool}`}
+            />
+          </Helmet>
       <TopBar variant="app" />
 
       <div className="max-w-2xl mx-auto px-6 pt-24 pb-16">
@@ -526,6 +559,42 @@ export default function ToolPage() {
             )}
           </div>
         )}
+<div className="mb-6 text-sm text-[#6B6B67] leading-relaxed">
+  {tool === 'merge' && (
+    <p>
+      Merge PDF files online for free with PDFEditorly.
+      Combine multiple PDF documents into one secure file directly in your browser.
+      No installation or signup required.
+    </p>
+  )}
+
+  {tool === 'compress' && (
+    <p>
+      Compress PDF files online for free.
+      Reduce PDF file size quickly while preserving document quality.
+    </p>
+  )}
+
+  {tool === 'edit' && (
+    <p>
+      Edit PDF documents online for free with PDFEditorly.
+      Add text, annotations, signatures and shapes directly in your browser.
+    </p>
+  )}
+
+  {tool === 'split' && (
+    <p>
+      Split PDF files online and extract specific pages or page ranges instantly.
+    </p>
+  )}
+
+  {tool === 'convert' && (
+    <p>
+      Convert PDF files to JPG, PNG or DOCX online for free.
+      You can also convert images into PDF documents.
+    </p>
+  )}
+</div>
 
         {loadedFiles.length > 0 && !done && (
           <motion.div

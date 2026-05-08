@@ -5,6 +5,12 @@ import DashboardPage from '@/pages/DashboardPage'
 import EditorPage from '@/pages/EditorPage'
 import ToolPage from '@/pages/ToolPage'
 import { usePdflyStore } from '@/store/usePdflyStore'
+import AboutPage from '@/pages/static/AboutPage'
+import BlogPage from '@/pages/static/BlogPage'
+import PrivacyPage from '@/pages/static/PrivacyPage'
+import TermsPage from '@/pages/static/TermsPage'
+import ContactPage from '@/pages/static/ContactPage'
+import ChangelogPage from '@/pages/static/ChangelogPage'
 
 function ToastHost() {
   const { toasts, removeToast } = usePdflyStore()
@@ -41,6 +47,12 @@ export default function App() {
         <Route path="/editor/:fileId" element={<EditorPage />} />
         <Route path="/tools/:tool" element={<ToolPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/changelog" element={<ChangelogPage />} />
       </Routes>
       <ToastHost />
     </>

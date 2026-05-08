@@ -297,10 +297,9 @@ export default function LandingPage() {
       <section id="pricing" className="py-24 px-6 bg-bg scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <p className="section-label">Pricing</p>
             <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mx-auto">Free to use.</h2>
             <p className="text-[#6B6B67] mt-3 max-w-sm mx-auto text-center">
-              PDFly is free for everyone. No sign-up required. Remove ads and unlock more with Pro.
+              PDFly is free for everyone. No sign-up required. Remove ads option in progress.
             </p>
           </div>
 
@@ -327,8 +326,8 @@ export default function LandingPage() {
                 Remove ads
               </div>
               <p className="text-xs font-semibold uppercase tracking-widest text-primary-mid mb-3">Pro</p>
-              <p className="font-display text-5xl font-extrabold tracking-[-2px]">$5</p>
-              <p className="text-sm text-white/50 mb-6">/ month</p>
+              <p className="font-display text-2xl font-extrabold tracking-[-2px]">Not available</p>
+              <p className="text-sm text-white/50 mb-6"></p>
               <ul className="space-y-2.5 mb-6">
                 {['Everything in Free', 'No ads', 'Files up to 100 MB', 'Unlimited operations', 'File history & dashboard', 'Priority processing'].map((f) => (
                   <li key={f} className="flex items-start gap-2 text-[13px] text-white/75">
@@ -338,7 +337,7 @@ export default function LandingPage() {
                 ))}
               </ul>
               <button className="w-full py-2.5 bg-white text-[#1A1A18] rounded-lg text-sm font-medium hover:bg-white/90 transition-colors">
-                Get Pro →
+                In progress →
               </button>
             </div>
           </div>
@@ -378,25 +377,61 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
-            {[
-              { title: 'Tools', links: ['PDF Editor', 'Merge PDF', 'Split PDF', 'Compress PDF', 'Convert PDF', 'Sign PDF', 'OCR'] },
-              { title: 'Product', links: ['How it works', 'Pricing', 'API docs', 'Changelog'] },
-              { title: 'Company', links: ['About', 'Blog', 'Privacy Policy', 'Terms of Service', 'Contact'] },
-            ].map((col) => (
-              <div key={col.title}>
-                <h4 className="text-sm font-semibold text-white mb-3 font-sans">{col.title}</h4>
-                {col.links.map((l) => (
-                  <a key={l} href="#" className="block text-xs text-white/45 mb-2 hover:text-white/80 transition-colors">{l}</a>
-                ))}
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+          {[
+            {
+              title: 'Tools',
+              links: [
+                { label: 'PDF Editor', href: '/tools/edit' },
+                { label: 'Merge PDF', href: '/tools/merge' },
+                { label: 'Split PDF', href: '/tools/split' },
+                { label: 'Compress PDF', href: '/tools/compress' },
+                { label: 'Convert PDF', href: '/tools/convert' },
+                { label: 'Watermark PDF', href: '/tools/watermark' },
+                { label: 'Delete Pages', href: '/tools/delete' },
+                { label: 'Sign PDF', href: '/tools/sign' },
+                { label: 'OCR', href: '/tools/ocr' },
+              ],
+            },
+            {
+              title: 'Product',
+              links: [
+                { label: 'How it works', href: '/about' },
+                { label: 'Changelog', href: '/changelog' },
+              ],
+            },
+            {
+              title: 'Company',
+              links: [
+                { label: 'About', href: '/about' },
+                { label: 'Blog', href: '/blog' },
+                { label: 'Privacy Policy', href: '/privacy' },
+                { label: 'Terms of Service', href: '/terms' },
+                { label: 'Contact', href: '/contact' },
+              ],
+            },
+          ].map((col) => (
+            <div key={col.title}>
+              <h4 className="text-sm font-semibold text-white mb-3 font-sans">
+                {col.title}
+              </h4>
+
+              {col.links.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="block text-xs text-white/45 mb-2 hover:text-white/80 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
         </div>
 
         <div className="max-w-5xl mx-auto mt-10 pt-5 border-t border-white/10 flex justify-between text-[11px]">
           <span>© 2026 PDFEditorly. All rights reserved.</span>
-          <span className="font-mono text-[10px]">React + Vite + Spring Java</span>
         </div>
       </footer>
     </div>

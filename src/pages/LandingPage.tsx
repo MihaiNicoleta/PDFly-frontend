@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   FileText, Droplets, Layers, Scissors, Archive, RefreshCw,
-  ScanText, Lock, PenTool, Upload, ArrowRight, Check
+  ScanText, Lock, PenTool, Upload, ArrowRight, Check, Hash
 } from 'lucide-react'
 import TopBar from '@/components/layout/TopBar'
 
@@ -22,6 +22,7 @@ const TOOLS = [
   { icon: <Lock size={22} className="text-primary" />, title: 'Protect PDF', desc: 'Password-encrypt your documents and set permissions for printing or copying.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/protect' },
   { icon: <PenTool size={22} className="text-primary" />, title: 'Sign PDF', desc: 'Draw, type or upload your signature and apply it to any document.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/sign' },
   { icon: <Droplets size={22} className="text-primary"/>, title: 'Add Watermark', desc: 'Add custom text watermark to every PDF page.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/watermark' },
+  { icon: <Hash size={22} className="text-primary"/>, title: 'Add Page Numbers', desc: 'Add page numbers to ypur PDF.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/numbers' },
 ]
 
 const STEPS = [

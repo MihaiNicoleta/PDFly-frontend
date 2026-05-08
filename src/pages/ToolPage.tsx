@@ -5,7 +5,7 @@ import { Download, ArrowLeft, Plus, Trash2, Lock, Eye, EyeOff } from 'lucide-rea
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
-import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf } from '@/lib/pdfUtils'
+import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf, addTextWatermark, addPageNumbers } from '@/lib/pdfUtils'
 import { compressPdf, convertPdf, protectPdf, extractTextWithOcr } from '@/services/pdfApi'
 import { getFileFromUrl, downloadBlob } from '@/services/fileHelpers'
 
@@ -18,7 +18,8 @@ const TOOL_META: Record<string, { title: string; desc: string; emoji: string }> 
   protect: { title: 'Protect PDF', desc: 'Password-encrypt your PDF document.', emoji: '🔒' },
   sign: { title: 'Sign PDF', desc: 'Apply a digital signature to your PDF.', emoji: '✍️' },
   edit: { title: 'PDF Editor', desc: 'Edit, annotate and modify your PDF.', emoji: '✏️' },
-  watermark: {title:'Add Watermark', desc: 'Add text watermark to every PDF page.', emoji:'💧'}
+  watermark: {title:'Add Watermark', desc: 'Add text watermark to every PDF page.', emoji:'💧'},
+  numbers: {title: 'Add Page Numbers', desc: 'Insert page numbers into your PDF.', emoji:'🔢'}
 }
 
 function getFileExtension(name: string) {
@@ -68,6 +69,12 @@ export default function ToolPage() {
   const [ocrResult, setOcrResult] = useState('')
   const [watermarkText, setWatermarkText] = useState('CONFIDENTIAL')
   const [watermarkOpacity, setWatermarkOpacity] = useState(0.25)
+  const [pageNumberStart, setPageNumberStart] = useState(1)
+
+  const [pageNumberPosition, setPageNumberPosition] =
+    useState<'bottom-center' | 'bottom-right' | 'top-right'>(
+      'bottom-center'
+    )
 
   const meta = TOOL_META[tool || ''] || TOOL_META.compress
   const loadedFiles = uploadedFiles
@@ -200,7 +207,29 @@ export default function ToolPage() {
         addToast('success', 'OCR complete!')
         setDone(true)
 
-      } else if (tool === 'protect') {
+      } else if (tool === 'numbers') {
+
+        const file = await fileFromLoaded()
+
+        if (!isPdfFile(file)) {
+          addToast('error', 'Upload a PDF first.')
+          return
+        }
+
+        addToast('info', 'Adding page numbers...')
+
+        const bytes = await addPageNumbers(file, {
+          startFrom: pageNumberStart,
+          fontSize: 12,
+          position: pageNumberPosition,
+        })
+
+        downloadBytes(bytes, `numbered_${file.name}`)
+
+        addToast('success', 'Page numbers added successfully!')
+        setDone(true)
+      }
+      else if (tool === 'protect') {
         if (!password.trim()) {
           addToast('error', 'Enter a password first.')
           return
@@ -428,7 +457,47 @@ export default function ToolPage() {
               </div>
             </div>
           )}
+          {tool === 'numbers' && (
+            <div>
+              <p className="text-sm font-medium mb-3">
+                Page numbering options
+              </p>
 
+              <label className="text-xs text-[#6B6B67] block mb-1">
+                Start from
+              </label>
+
+              <input
+                type="number"
+                min={1}
+                value={pageNumberStart}
+                onChange={event =>
+                  setPageNumberStart(Number(event.target.value))
+                }
+                className="input-field mb-3"
+              />
+
+              <label className="text-xs text-[#6B6B67] block mb-1">
+                Position
+              </label>
+
+              <select
+                value={pageNumberPosition}
+                onChange={event =>
+                  setPageNumberPosition(event.target.value as any)
+                }
+                className="input-field"
+              >
+                <option value="bottom-center">Bottom center</option>
+                <option value="bottom-right">Bottom right</option>
+                <option value="top-right">Top right</option>
+              </select>
+
+              <div className="mt-4 bg-primary-light rounded-xl p-3 text-xs text-primary-dark">
+                Adds page numbers to every PDF page.
+              </div>
+            </div>
+          )}
             {tool === 'split' && (
               <div>
                 <p className="text-sm font-medium mb-3">Page range to extract</p>

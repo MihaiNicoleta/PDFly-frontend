@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   FileText, Droplets, Layers, Scissors, Archive, RefreshCw,
-  ScanText, Lock, PenTool, Trash2, Edit3, Search
+  ScanText, Lock, PenTool, Trash2, Edit3, Search,
+  Hash
 } from 'lucide-react'
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
@@ -21,6 +22,8 @@ const SIDEBAR_TOOLS = [
   { id: 'protect', icon: <Lock size={13} />, label: 'Protect', badge: 'New' },
   { id: 'watermark', icon: <Droplets size={13} />, label: 'Watermark', badge: 'New' },
   { id: 'sign', icon: <PenTool size={13} />, label: 'Sign', badge: 'New' },
+  { id: 'numbers', icon: <Hash size={13} />, label: 'Add Numbers', badge: 'New' },
+
 ]
 
 function formatDate(d: Date) {

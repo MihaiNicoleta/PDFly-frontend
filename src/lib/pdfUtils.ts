@@ -136,3 +136,59 @@ export async function addTextWatermark(
 
   return pdfDoc.save()
 }
+export async function addPageNumbers(
+  file: File,
+  options?: {
+    startFrom?: number
+    fontSize?: number
+    position?: 'bottom-center' | 'bottom-right' | 'top-right'
+  }
+): Promise<Uint8Array> {
+  const pdfDoc = await PDFDocument.load(await file.arrayBuffer(), {
+    ignoreEncryption: true,
+  })
+
+  const font = await pdfDoc.embedFont(StandardFonts.Helvetica)
+
+  const startFrom = options?.startFrom ?? 1
+  const fontSize = options?.fontSize ?? 12
+  const position = options?.position ?? 'bottom-center'
+
+  const pages = pdfDoc.getPages()
+
+  pages.forEach((page, index) => {
+    const { width, height } = page.getSize()
+
+    const text = `${index + startFrom}`
+
+    const textWidth = font.widthOfTextAtSize(text, fontSize)
+
+    let x = 0
+    let y = 24
+
+    if (position === 'bottom-center') {
+      x = (width - textWidth) / 2
+      y = 24
+    }
+
+    if (position === 'bottom-right') {
+      x = width - textWidth - 24
+      y = 24
+    }
+
+    if (position === 'top-right') {
+      x = width - textWidth - 24
+      y = height - 24
+    }
+
+    page.drawText(text, {
+      x,
+      y,
+      size: fontSize,
+      font,
+      color: rgb(0.2, 0.2, 0.2),
+    })
+  })
+
+  return pdfDoc.save()
+}

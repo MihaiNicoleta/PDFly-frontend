@@ -6,6 +6,7 @@ import {
   FileMinus
 } from 'lucide-react'
 import TopBar from '@/components/layout/TopBar'
+import { Helmet } from 'react-helmet-async'
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 18 },
@@ -46,6 +47,24 @@ export default function LandingPage() {
 
   return (
     <div className="bg-bg">
+      <Helmet>
+      <title>Edit, Merge, Compress & Convert PDFs Online Free | PDFEditorly</title>
+
+      <meta
+        name="description"
+        content="Free online PDF tools to edit, merge, split, compress, convert, sign and watermark PDF files. Fast, secure and easy to use with no installation required."
+      />
+
+      <meta property="og:title" content="Edit, Merge, Compress & Convert PDFs Online Free | PDFEditorly" />
+      <meta
+        property="og:description"
+        content="Free online PDF tools to edit, merge, compress, convert and sign PDF files with PDFEditorly."
+      />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://www.pdfeditorly.com/" />
+
+      <link rel="canonical" href="https://www.pdfeditorly.com/" />
+    </Helmet>
       <TopBar variant="landing" />
 
       <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-20 relative overflow-hidden">
@@ -89,7 +108,7 @@ export default function LandingPage() {
               <div className="w-3 h-3 rounded-full bg-[#FAC775]" />
               <div className="w-3 h-3 rounded-full bg-[#9FE1CB]" />
               <div className="mx-auto bg-white border border-black/10 rounded px-4 py-0.5 font-mono text-[10px] text-[#6B6B67]">
-                pdfly.app/editor
+                pdfeditorly.com/editor
               </div>
             </div>
 
@@ -376,7 +395,7 @@ export default function LandingPage() {
         </div>
 
         <div className="max-w-5xl mx-auto mt-10 pt-5 border-t border-white/10 flex justify-between text-[11px]">
-          <span>© 2025 PDFly. All rights reserved.</span>
+          <span>© 2026 PDFEditorly. All rights reserved.</span>
           <span className="font-mono text-[10px]">React + Vite + Spring Java</span>
         </div>
       </footer>

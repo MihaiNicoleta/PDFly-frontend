@@ -16,6 +16,7 @@ import TopBar from '@/components/layout/TopBar'
 import SignaturePad from '@/components/editor/SignaturePad'
 import { usePdflyStore } from '@/store/usePdflyStore'
 import { formatBytes } from '@/lib/pdfUtils'
+import { Helmet } from 'react-helmet-async'
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
   `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`
@@ -997,6 +998,23 @@ export default function EditorPage() {
 
   return (
     <div className="bg-bg h-screen flex flex-col overflow-hidden">
+      <Helmet>
+        <title>Edit PDF Document | PDFEditorly</title>
+
+        <meta
+          name="description"
+          content="Edit your PDF document online with PDFEditorly."
+        />
+
+        <meta name="robots" content="noindex, nofollow" />
+
+        <meta property="og:title" content="Edit PDF Document | PDFEditorly" />
+        <meta
+          property="og:description"
+          content="Edit PDF files online with PDFEditorly."
+        />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <TopBar variant="app" />
 
       <div className="grid grid-cols-[220px_1fr_260px] flex-1 overflow-hidden mt-14">

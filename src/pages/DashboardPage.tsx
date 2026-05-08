@@ -10,6 +10,7 @@ import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
 import { formatBytes } from '@/lib/pdfUtils'
+import { Helmet } from 'react-helmet-async'
 
 const SIDEBAR_TOOLS = [
   { id: 'all', icon: '📁', label: 'All files' },
@@ -45,6 +46,24 @@ export default function DashboardPage() {
 
   return (
     <div className="bg-bg min-h-screen">
+      <Helmet>
+        <title>PDF Dashboard | PDFEditorly</title>
+
+        <meta
+          name="description"
+          content="Upload, manage and process your PDF files with PDFEditorly. Access PDF editing, merging, splitting, compressing and conversion tools in one dashboard."
+        />
+
+        <meta property="og:title" content="PDF Dashboard | PDFEditorly" />
+        <meta
+          property="og:description"
+          content="Upload and manage PDF files online with PDFEditorly."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.pdfeditorly.com/dashboard" />
+
+        <link rel="canonical" href="https://www.pdfeditorly.com/dashboard" />
+      </Helmet>
       <TopBar variant="app" />
 
       <div className="grid grid-cols-[220px_1fr] h-screen pt-14">

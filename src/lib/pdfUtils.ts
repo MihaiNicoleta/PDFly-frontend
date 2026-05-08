@@ -192,3 +192,33 @@ export async function addPageNumbers(
 
   return pdfDoc.save()
 }
+
+export async function deletePdfPages(
+  file: File,
+  pagesToDelete: number[]
+): Promise<Uint8Array> {
+  const sourcePdf = await PDFDocument.load(await file.arrayBuffer(), {
+    ignoreEncryption: true,
+  })
+
+  const outputPdf = await PDFDocument.create()
+
+  const deleteSet = new Set(
+    pagesToDelete
+      .map(page => page - 1)
+      .filter(page => page >= 0 && page < sourcePdf.getPageCount())
+  )
+
+  const pagesToKeep = sourcePdf
+    .getPageIndices()
+    .filter(index => !deleteSet.has(index))
+
+  if (pagesToKeep.length === 0) {
+    throw new Error('You cannot delete all pages.')
+  }
+
+  const copiedPages = await outputPdf.copyPages(sourcePdf, pagesToKeep)
+  copiedPages.forEach(page => outputPdf.addPage(page))
+
+  return outputPdf.save()
+}

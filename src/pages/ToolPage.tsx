@@ -5,7 +5,7 @@ import { Download, ArrowLeft, Plus, Trash2, Lock, Eye, EyeOff } from 'lucide-rea
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
 import { usePdflyStore } from '@/store/usePdflyStore'
-import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf, addTextWatermark, addPageNumbers } from '@/lib/pdfUtils'
+import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf, addTextWatermark, addPageNumbers, deletePdfPages } from '@/lib/pdfUtils'
 import { compressPdf, convertPdf, protectPdf, extractTextWithOcr } from '@/services/pdfApi'
 import { getFileFromUrl, downloadBlob } from '@/services/fileHelpers'
 
@@ -19,7 +19,8 @@ const TOOL_META: Record<string, { title: string; desc: string; emoji: string }> 
   sign: { title: 'Sign PDF', desc: 'Apply a digital signature to your PDF.', emoji: '✍️' },
   edit: { title: 'PDF Editor', desc: 'Edit, annotate and modify your PDF.', emoji: '✏️' },
   watermark: {title:'Add Watermark', desc: 'Add text watermark to every PDF page.', emoji:'💧'},
-  numbers: {title: 'Add Page Numbers', desc: 'Insert page numbers into your PDF.', emoji:'🔢'}
+  numbers: {title: 'Add Page Numbers', desc: 'Insert page numbers into your PDF.', emoji:'🔢'},
+  delete: {title: 'Delete Pages', desc: 'Remove selected pages from your PDF.', emoji: '🗑️'},
 }
 
 function getFileExtension(name: string) {
@@ -70,6 +71,7 @@ export default function ToolPage() {
   const [watermarkText, setWatermarkText] = useState('CONFIDENTIAL')
   const [watermarkOpacity, setWatermarkOpacity] = useState(0.25)
   const [pageNumberStart, setPageNumberStart] = useState(1)
+  const [pagesToDelete, setPagesToDelete] = useState('')
 
   const [pageNumberPosition, setPageNumberPosition] =
     useState<'bottom-center' | 'bottom-right' | 'top-right'>(
@@ -106,6 +108,29 @@ export default function ToolPage() {
     }
 
     return getFileFromUrl(selected.url, selected.name)
+  }
+
+    function parsePages(input: string): number[] {
+    return input
+      .split(',')
+      .flatMap(part => {
+        const trimmed = part.trim()
+
+        if (trimmed.includes('-')) {
+          const [start, end] = trimmed.split('-').map(Number)
+
+          if (!start || !end || start > end) return []
+
+          return Array.from(
+            { length: end - start + 1 },
+            (_, index) => start + index
+          )
+        }
+
+        const page = Number(trimmed)
+        return page ? [page] : []
+      })
+      .filter((page, index, array) => page > 0 && array.indexOf(page) === index)
   }
 
   async function handleProcess() {
@@ -271,7 +296,37 @@ export default function ToolPage() {
 
         addToast('success', 'Watermark added successfully!')
         setDone(true)
-      } else if (tool === 'sign') {
+      }
+      else if (tool === 'delete') {
+        const file = await fileFromLoaded()
+
+        if (!isPdfFile(file)) {
+          addToast('error', 'Upload a PDF first.')
+          return
+        }
+
+        const pages = parsePages(pagesToDelete)
+
+        if (pages.length === 0) {
+          addToast('error', 'Enter pages to delete, for example: 2,4-6.')
+          return
+        }
+
+        if (loadedFiles[0]?.pageCount && pages.length >= loadedFiles[0].pageCount) {
+          addToast('error', 'You cannot delete all pages.')
+          return
+        }
+
+        addToast('info', 'Deleting pages...')
+
+        const bytes = await deletePdfPages(file, pages)
+
+        downloadBytes(bytes, `deleted_pages_${file.name}`)
+
+        addToast('success', 'Pages deleted successfully!')
+        setDone(true) 
+       }
+      else if (tool === 'sign') {
         navigate(`/editor/${loadedFiles[0].id}`)
 
       } else if (tool === 'edit') {
@@ -457,6 +512,26 @@ export default function ToolPage() {
               </div>
             </div>
           )}
+        {tool === 'delete' && (
+        <div>
+          <p className="text-sm font-medium mb-3">Pages to delete</p>
+
+          <input
+            value={pagesToDelete}
+            onChange={event => setPagesToDelete(event.target.value)}
+            placeholder="Example: 2,4-6"
+            className="input-field mb-3"
+          />
+
+          <div className="bg-primary-light rounded-xl p-3 text-xs text-primary-dark">
+            Enter page numbers separated by commas. You can also use ranges like <strong>2-5</strong>.
+          </div>
+
+          <p className="text-xs text-[#6B6B67] mt-2">
+            Document has {loadedFiles[0]?.pageCount} pages.
+          </p>
+        </div>
+         )}
           {tool === 'numbers' && (
             <div>
               <p className="text-sm font-medium mb-3">

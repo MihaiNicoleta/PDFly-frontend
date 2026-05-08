@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import {
   FileText, Droplets, Layers, Scissors, Archive, RefreshCw,
   ScanText, Lock, PenTool, Trash2, Edit3, Search,
-  Hash
+  Hash, FileMinus
 } from 'lucide-react'
 import TopBar from '@/components/layout/TopBar'
 import UploadZone from '@/components/ui/UploadZone'
@@ -23,6 +23,7 @@ const SIDEBAR_TOOLS = [
   { id: 'watermark', icon: <Droplets size={13} />, label: 'Watermark', badge: 'New' },
   { id: 'sign', icon: <PenTool size={13} />, label: 'Sign', badge: 'New' },
   { id: 'numbers', icon: <Hash size={13} />, label: 'Add Numbers', badge: 'New' },
+  { id: 'delete', icon: <FileMinus size={13} />, label: 'Delete Pages', badge: 'New' },
 
 ]
 

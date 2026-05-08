@@ -8,20 +8,108 @@ import { usePdflyStore } from '@/store/usePdflyStore'
 import { mergePdfs, splitPdf, downloadBytes, formatBytes, imagesToPdf, addTextWatermark, addPageNumbers, deletePdfPages } from '@/lib/pdfUtils'
 import { compressPdf, convertPdf, protectPdf, extractTextWithOcr } from '@/services/pdfApi'
 import { getFileFromUrl, downloadBlob } from '@/services/fileHelpers'
+import { Helmet } from 'react-helmet-async'
 
-const TOOL_META: Record<string, { title: string; desc: string; emoji: string }> = {
-  compress: { title: 'Compress PDF', desc: 'Reduce file size while preserving quality.', emoji: '🗜️' },
-  merge: { title: 'Merge PDFs', desc: 'Combine multiple PDF files into one.', emoji: '🔀' },
-  split: { title: 'Split PDF', desc: 'Extract pages or ranges into separate files.', emoji: '✂️' },
-  convert: { title: 'Convert File', desc: 'Convert PDF to images, docx or images to PDF.', emoji: '🔄' },
-  ocr: { title: 'OCR', desc: 'Extract text from scanned documents with AI.', emoji: '🔍' },
-  protect: { title: 'Protect PDF', desc: 'Password-encrypt your PDF document.', emoji: '🔒' },
-  sign: { title: 'Sign PDF', desc: 'Apply a digital signature to your PDF.', emoji: '✍️' },
-  edit: { title: 'PDF Editor', desc: 'Edit, annotate and modify your PDF.', emoji: '✏️' },
-  watermark: {title:'Add Watermark', desc: 'Add text watermark to every PDF page.', emoji:'💧'},
-  numbers: {title: 'Add Page Numbers', desc: 'Insert page numbers into your PDF.', emoji:'🔢'},
-  delete: {title: 'Delete Pages', desc: 'Remove selected pages from your PDF.', emoji: '🗑️'},
-}
+const TOOL_META = {
+      compress: {
+        title: 'Compress PDF',
+        desc: 'Reduce file size while preserving quality.',
+        emoji: '🗜️',
+        seoTitle: 'Compress PDF Online Free | PDFEditorly',
+        seoDesc:
+          'Compress PDF files online for free. Reduce PDF size quickly and securely in your browser.',
+      },
+
+      merge: {
+        title: 'Merge PDFs',
+        desc: 'Combine multiple PDF files into one.',
+        emoji: '🔀',
+        seoTitle: 'Merge PDF Files Online Free | PDFEditorly',
+        seoDesc:
+          'Merge multiple PDF files into one document online for free.',
+      },
+
+      split: {
+        title: 'Split PDF',
+        desc: 'Extract pages or ranges into separate files.',
+        emoji: '✂️',
+        seoTitle: 'Split PDF Online Free | PDFEditorly',
+        seoDesc:
+          'Split PDF files online for free. Extract pages from any PDF quickly and securely.',
+      },
+
+      convert: {
+        title: 'Convert File',
+        desc: 'Convert PDF to images, docx or images to PDF.',
+        emoji: '🔄',
+        seoTitle: 'Convert PDF Online Free | PDFEditorly',
+        seoDesc:
+          'Convert PDF files to JPG, PNG or DOCX online for free.',
+      },
+
+      ocr: {
+        title: 'OCR',
+        desc: 'Extract text from scanned documents with AI.',
+        emoji: '🔍',
+        seoTitle: 'PDF OCR Online Free | PDFEditorly',
+        seoDesc:
+          'Extract text from scanned PDFs online using AI-powered OCR.',
+      },
+
+      protect: {
+        title: 'Protect PDF',
+        desc: 'Password-encrypt your PDF document.',
+        emoji: '🔒',
+        seoTitle: 'Protect PDF Online Free | PDFEditorly',
+        seoDesc:
+          'Password protect and encrypt PDF files online for free.',
+      },
+
+      sign: {
+        title: 'Sign PDF',
+        desc: 'Apply a digital signature to your PDF.',
+        emoji: '✍️',
+        seoTitle: 'Sign PDF Online Free | PDFEditorly',
+        seoDesc:
+          'Add digital signatures to PDF documents online for free.',
+      },
+
+      edit: {
+        title: 'PDF Editor',
+        desc: 'Edit, annotate and modify your PDF.',
+        emoji: '✏️',
+        seoTitle: 'Edit PDF Online Free | PDFEditorly',
+        seoDesc:
+          'Edit PDF files online for free. Add text, annotations and signatures directly in your browser.',
+      },
+
+      watermark: {
+        title: 'Add Watermark',
+        desc: 'Add text watermark to every PDF page.',
+        emoji: '💧',
+        seoTitle: 'Add Watermark to PDF Online | PDFEditorly',
+        seoDesc:
+          'Add custom text watermarks to PDF documents online for free.',
+      },
+
+      numbers: {
+        title: 'Add Page Numbers',
+        desc: 'Insert page numbers into your PDF.',
+        emoji: '🔢',
+        seoTitle: 'Add Page Numbers to PDF Online | PDFEditorly',
+        seoDesc:
+          'Insert page numbers into PDF documents online for free.',
+      },
+
+      delete: {
+        title: 'Delete Pages',
+        desc: 'Remove selected pages from your PDF.',
+        emoji: '🗑️',
+        seoTitle: 'Delete PDF Pages Online Free | PDFEditorly',
+        seoDesc:
+          'Delete pages from PDF files online for free.',
+      },
+    }
 
 function getFileExtension(name: string) {
   return name.split('.').pop()?.toLowerCase() || ''

@@ -1,0 +1,13 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/images/*",
+      "/css/*",
+      "/js/*",
+      "/favicon.ico",
+      "/sitemap.xml",
+      "/robots.txt"
+    ]
+  }
+}

@@ -37,7 +37,7 @@ const STEPS = [
 
 const FEATURES = [
   { title: 'Runs in your browser', desc: 'Most operations — merge, split, annotate, sign — happen entirely in your browser using pdf-lib. No file ever leaves your device.' },
-  { title: 'Privacy first', desc: 'Files sent to our server for advanced operations are deleted automatically after 2 hours. We never read your documents.' },
+  { title: 'Privacy first', desc: 'Files sent to our server for advanced operations are processed temporarily and deleted after processing whenever possible. We never read your documents.' },
   { title: 'Lightning fast', desc: 'Browser-side processing means instant results for common tasks. No upload wait, no queue.' },
   { title: 'One interface, all tools', desc: 'Every operation you need is one click away.' },
 ]
@@ -46,7 +46,7 @@ export default function LandingPage() {
   const navigate = useNavigate()
 
   return (
-    <div className="bg-bg">
+    <div className="bg-bg dark:bg-[#0F0F0E] min-h-screen text-[#1A1A18] dark:text-white">
       <Helmet>
       <title>Edit, Merge, Compress & Convert PDFs Online Free | PDFEditorly</title>
 
@@ -82,12 +82,12 @@ export default function LandingPage() {
           100% free — no sign-up required for most tools
         </motion.div>
 
-        <motion.h1 {...fadeUp(0.1)} className="font-display text-5xl md:text-7xl font-extrabold tracking-[-3px] max-w-3xl leading-[1.0]">
+        <motion.h1 {...fadeUp(0.1)}  className=" font-display text-5xl md:text-7xl font-semibold tracking-[-2.5px] max-w-4xl leading-[0.92] text-[#111111] dark:text-white">
           Every PDF operation,<br />
           <span className="text-primary">in one place.</span>
         </motion.h1>
 
-        <motion.p {...fadeUp(0.2)} className="text-lg text-[#6B6B67] max-w-md mt-5 mb-8">
+        <motion.p {...fadeUp(0.2)} className="text-lg text-[#6B6B67] dark:text-[#A8A89F] max-w-md mt-5 mb-8">
           Edit, compress, merge, split, convert and sign PDF files — fast, private, and completely free.
         </motion.p>
 
@@ -102,18 +102,18 @@ export default function LandingPage() {
         </motion.div>
 
         <motion.div {...fadeUp(0.4)} id="editor" className="mt-14 w-full max-w-4xl scroll-mt-20">
-          <div className="bg-white rounded-3xl border border-black/[0.14] shadow-[0_40px_80px_rgba(0,0,0,0.10),0_0_0_0.5px_rgba(0,0,0,0.07)] overflow-hidden">
-            <div className="h-11 bg-bg border-b border-black/10 flex items-center px-4 gap-2">
+          <div className="bg-white dark:bg-[#171714] rounded-3xl border border-black/[0.14] dark:border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.10),0_0_0_0.5px_rgba(0,0,0,0.07)] overflow-hidden">
+            <div className="h-11 bg-bg dark:bg-[#0F0F0E] border-b border-black/10 dark:border-white/10 flex items-center px-4 gap-2">
               <div className="w-3 h-3 rounded-full bg-[#F09595]" />
               <div className="w-3 h-3 rounded-full bg-[#FAC775]" />
               <div className="w-3 h-3 rounded-full bg-[#9FE1CB]" />
-              <div className="mx-auto bg-white border border-black/10 rounded px-4 py-0.5 font-mono text-[10px] text-[#6B6B67]">
+              <div className="mx-auto bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded px-4 py-0.5 font-mono text-[10px] text-[#6B6B67] dark:text-[#A8A89F]">
                 pdfeditorly.com/editor
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[190px_1fr_230px] min-h-72">
-              <div className="hidden md:flex border-r border-black/10 p-2.5 flex-col gap-1 bg-white overflow-hidden">
+              <div className="hidden md:flex border-r border-black/10 dark:border-white/10 p-2.5 flex-col gap-1 bg-white dark:bg-[#171714] overflow-hidden">
                 <p className="text-[9px] font-semibold uppercase tracking-widest text-[#A8A89F] px-2 pt-1 pb-0.5">Editing</p>
                 {[
                   ['✏️', 'Annotate', true],
@@ -121,7 +121,7 @@ export default function LandingPage() {
                   ['✍', 'Signature', false, 'New'],
                   ['⬛', 'Shapes', false],
                 ].map(([ic, lbl, on, badge]) => (
-                  <div key={lbl as string} className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-[11px] ${on ? 'bg-primary-light text-primary-dark font-medium' : 'text-[#6B6B67]'}`}>
+                  <div key={lbl as string} className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-[11px] ${on ? 'bg-primary-light text-primary-dark font-medium' : 'text-[#6B6B67] dark:text-[#A8A89F]'}`}>
                     <span className={`w-5 h-5 rounded flex items-center justify-center text-[10px] ${on ? 'bg-primary-mid' : 'bg-canvas'}`}>{ic}</span>
                     {lbl}
                     {badge && <span className="ml-auto text-[8px] font-semibold bg-warn text-[#7A5500] px-1.5 rounded-full">{badge}</span>}
@@ -134,7 +134,7 @@ export default function LandingPage() {
                   ['🔀', 'Merge', false],
                   ['🔍', 'OCR', false, 'AI'],
                 ].map(([ic, lbl, on, badge]) => (
-                  <div key={lbl as string} className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-[11px] ${on ? 'bg-primary-light text-primary-dark font-medium' : 'text-[#6B6B67]'}`}>
+                  <div key={lbl as string} className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-[11px] ${on ? 'bg-primary-light text-primary-dark font-medium' : 'text-[#6B6B67] dark:text-[#A8A89F]'}`}>
                     <span className={`w-5 h-5 rounded flex items-center justify-center text-[10px] ${on ? 'bg-primary-mid' : 'bg-canvas'}`}>{ic}</span>
                     {lbl}
                     {badge && <span className="ml-auto text-[8px] font-semibold bg-primary-light text-primary-dark px-1.5 rounded-full">{badge}</span>}
@@ -142,19 +142,19 @@ export default function LandingPage() {
                 ))}
               </div>
 
-              <div className="bg-canvas flex flex-col items-center p-2.5 gap-2">
-                <div className="flex items-center gap-1 bg-white border border-black/10 rounded-lg px-2 py-1 w-full shadow-sm">
+              <div className="bg-canvas dark:bg-[#111110] flex flex-col items-center p-2.5 gap-2">
+                <div className="flex items-center gap-1 bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-lg px-2 py-1 w-full shadow-sm">
                   {['↖', 'T', 'H'].map((b) => (
-                    <div key={b} className={`w-6 h-6 rounded flex items-center justify-center text-[10px] ${b === '↖' ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67]'}`}>{b}</div>
+                    <div key={b} className={`w-6 h-6 rounded flex items-center justify-center text-[10px] ${b === '↖' ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67] dark:text-[#A8A89F]'}`}>{b}</div>
                   ))}
                   <div className="w-px h-3.5 bg-black/15 mx-1" />
                   {['B', 'I', 'U'].map((b) => (
-                    <div key={b} className="w-6 h-6 rounded flex items-center justify-center text-[10px] text-[#6B6B67]">{b}</div>
+                    <div key={b} className="w-6 h-6 rounded flex items-center justify-center text-[10px] text-[#6B6B67] dark:text-[#A8A89F]">{b}</div>
                   ))}
-                  <span className="ml-auto font-mono text-[9px] text-[#6B6B67]">1 / 4</span>
+                  <span className="ml-auto font-mono text-[9px] text-[#6B6B67] dark:text-[#A8A89F]">1 / 4</span>
                 </div>
 
-                <div className="bg-white rounded border border-black/10 h-56 w-full p-4 relative shadow-sm">
+                <div className="bg-white dark:bg-[#171714] rounded border border-black/10 dark:border-white/10 h-56 w-full p-4 relative shadow-sm">
                   <div className="h-2 w-1/2 bg-[#D0CEC4] rounded mb-2.5" />
                   <div className="h-1.5 bg-[#E8E6DE] rounded mb-2" />
                   <div className="h-1.5 bg-[rgba(239,159,27,0.28)] rounded mb-2 w-4/5" />
@@ -170,7 +170,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="hidden md:flex border-l border-black/10 p-2.5 flex-col gap-2 bg-white overflow-hidden">
+              <div className="hidden md:flex border-l border-black/10 dark:border-white/10 p-2.5 flex-col gap-2 bg-white dark:bg-[#171714] overflow-hidden">
                 <div className="bg-primary-light rounded-lg px-3 py-2 text-[11px] text-primary-dark font-medium flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
                   Ready to edit
@@ -181,12 +181,12 @@ export default function LandingPage() {
                   { title: 'Compression', rows: [['Original', '1.4 MB'], ['Estimated', '~380 KB']], bar: true },
                   { title: 'Document info', rows: [['Pages', '4'], ['Format', 'A4']] },
                 ].map((panel) => (
-                  <div key={panel.title} className="border border-black/10 rounded-lg overflow-hidden">
-                    <div className="px-2.5 py-1.5 bg-bg text-[10px] font-medium text-[#6B6B67] border-b border-black/10">{panel.title}</div>
+                  <div key={panel.title} className="border border-black/10 dark:border-white/10 rounded-lg overflow-hidden">
+                    <div className="px-2.5 py-1.5 bg-bg dark:bg-[#0F0F0E] text-[10px] font-medium text-[#6B6B67] dark:text-[#A8A89F] border-b border-black/10 dark:border-white/10">{panel.title}</div>
                     <div className="p-2.5 flex flex-col gap-1.5">
                       {panel.rows.map(([l, v]) => (
                         <div key={l} className="flex justify-between text-[10px]">
-                          <span className="text-[#6B6B67]">{l}</span>
+                          <span className="text-[#6B6B67] dark:text-[#A8A89F]">{l}</span>
                           <span className={`font-medium ${v === '~380 KB' ? 'text-primary' : ''}`}>{v}</span>
                         </div>
                       ))}
@@ -195,7 +195,7 @@ export default function LandingPage() {
                           <div className="h-1 bg-[#E8E6DE] rounded-full overflow-hidden">
                             <div className="h-full w-[73%] bg-primary rounded-full" />
                           </div>
-                          <p className="text-[9px] text-[#6B6B67] mt-1">73% size reduction</p>
+                          <p className="text-[9px] text-[#6B6B67] dark:text-[#A8A89F] mt-1">73% size reduction</p>
                         </div>
                       )}
                     </div>
@@ -207,12 +207,12 @@ export default function LandingPage() {
         </motion.div>
       </section>
 
-      <section id="tools" className="py-24 px-6 bg-white scroll-mt-20">
+      <section id="tools" className="py-24 px-6 bg-white dark:bg-[#171714] scroll-mt-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <p className="section-label">All tools</p>
             <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mx-auto">Everything your PDFs need.</h2>
-            <p className="text-[#6B6B67] text-base mt-3 max-w-md mx-auto">
+            <p className="text-[#6B6B67] dark:text-[#A8A89F] text-base mt-3 max-w-md mx-auto">
               One platform, all operations — no installs, no account required for basic use.
             </p>
           </div>
@@ -226,14 +226,14 @@ export default function LandingPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06, duration: 0.4 }}
                 onClick={() => navigate(tool.route)}
-                className="group bg-bg border border-black/10 rounded-2xl p-5 cursor-pointer relative overflow-hidden hover:-translate-y-1 hover:shadow-md transition-all duration-200"
+                className="group bg-bg dark:bg-[#0F0F0E] border border-black/10 dark:border-white/10 rounded-2xl p-5 cursor-pointer relative overflow-hidden hover:-translate-y-1 hover:shadow-md transition-all duration-200"
               >
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200" />
                 <div className="w-11 h-11 bg-primary-light rounded-xl flex items-center justify-center mb-4">
                   {tool.icon}
                 </div>
                 <h3 className="font-display text-[15px] font-semibold mb-1.5">{tool.title}</h3>
-                <p className="text-[12px] text-[#6B6B67] leading-relaxed">{tool.desc}</p>
+                <p className="text-[12px] text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed">{tool.desc}</p>
                 <span className={`badge ${tool.tagStyle} inline-block mt-3`}>{tool.tag}</span>
               </motion.div>
             ))}
@@ -241,11 +241,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="how" className="py-24 px-6 bg-bg scroll-mt-20">
+      <section id="how" className="py-24 px-6 bg-bg dark:bg-[#0F0F0E] scroll-mt-20">
         <div className="max-w-5xl mx-auto">
           <p className="section-label">How it works</p>
           <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mb-4">Three steps, that's it.</h2>
-          <p className="text-[#6B6B67] mb-14 max-w-md">No account required for most operations. Just upload, process, download.</p>
+          <p className="text-[#6B6B67] dark:text-[#A8A89F] mb-14 max-w-md">No account required for most operations. Just upload, process, download.</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
             <div className="absolute top-6 left-[calc(16.5%+28px)] right-[calc(16.5%+28px)] h-px bg-black/[0.12] hidden md:block" />
@@ -257,18 +257,18 @@ export default function LandingPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.4 }}
               >
-                <div className="w-14 h-14 rounded-full border border-black/[0.18] bg-white flex items-center justify-center font-display text-xl font-bold text-primary mb-5 relative z-10">
+                <div className="w-14 h-14 rounded-full border border-black/[0.18] dark:border-white/10 bg-white dark:bg-[#171714] flex items-center justify-center font-display text-xl font-bold text-primary mb-5 relative z-10">
                   {step.num}
                 </div>
                 <h3 className="font-display text-lg font-semibold mb-2">{step.title}</h3>
-                <p className="text-[13px] text-[#6B6B67] leading-relaxed">{step.desc}</p>
+                <p className="text-[13px] text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-white dark:bg-[#171714]">
         <div className="max-w-5xl mx-auto">
           <p className="section-label">Why PDFly</p>
           <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mb-12">Built differently.</h2>
@@ -281,42 +281,42 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.4 }}
-                className="bg-bg border border-black/10 rounded-2xl p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+                className="bg-bg dark:bg-[#0F0F0E] border border-black/10 dark:border-white/10 rounded-2xl p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Check size={15} className="text-primary" />
                   <h3 className="font-display text-[16px] font-semibold">{f.title}</h3>
                 </div>
-                <p className="text-[13px] text-[#6B6B67] leading-relaxed">{f.desc}</p>
+                <p className="text-[13px] text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed">{f.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="pricing" className="py-24 px-6 bg-bg scroll-mt-20">
+      <section id="pricing" className="py-24 px-6 bg-bg dark:bg-[#0F0F0E] scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mx-auto">Free to use.</h2>
-            <p className="text-[#6B6B67] mt-3 max-w-sm mx-auto text-center">
+            <p className="text-[#6B6B67] dark:text-[#A8A89F] mt-3 max-w-sm mx-auto text-center">
               PDFly is free for everyone. No sign-up required. Remove ads option in progress.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
-            <div className="bg-white border border-black/10 rounded-2xl p-7">
+            <div className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-2xl p-7">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Free</p>
               <p className="font-display text-5xl font-extrabold tracking-[-2px]">$0</p>
-              <p className="text-sm text-[#6B6B67] mb-6">forever, no card needed</p>
+              <p className="text-sm text-[#6B6B67] dark:text-[#A8A89F] mb-6">forever, no card needed</p>
               <ul className="space-y-2.5 mb-6">
                 {['All core PDF tools', 'Browser-side processing', 'Files up to 20 MB', 'No account required', 'Ads supported'].map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-[13px] text-[#6B6B67]">
+                  <li key={f} className="flex items-start gap-2 text-[13px] text-[#6B6B67] dark:text-[#A8A89F]">
                     <Check size={14} className="text-primary mt-0.5 flex-shrink-0" />
                     {f}
                   </li>
                 ))}
               </ul>
-              <button onClick={() => navigate('/dashboard')} className="w-full py-2.5 border border-black/[0.18] rounded-lg text-sm font-medium hover:bg-black/[0.03] transition-colors">
+              <button onClick={() => navigate('/dashboard')} className="w-full py-2.5 border border-black/[0.18] dark:border-white/10 rounded-lg text-sm font-medium hover:bg-black/[0.03] transition-colors">
                 Get started
               </button>
             </div>
@@ -336,7 +336,7 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <button className="w-full py-2.5 bg-white text-[#1A1A18] rounded-lg text-sm font-medium hover:bg-white/90 transition-colors">
+              <button className="w-full py-2.5 bg-white dark:bg-[#171714] text-[#1A1A18] rounded-lg text-sm font-medium hover:bg-white dark:bg-[#171714]/90 transition-colors">
                 In progress →
               </button>
             </div>
@@ -344,10 +344,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-white text-center">
+      <section className="py-24 px-6 bg-white dark:bg-[#171714] text-center">
         <p className="section-label">Get started</p>
         <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mx-auto mb-4">Ready to simplify your PDF workflow?</h2>
-        <p className="text-[#6B6B67] mb-8 max-w-sm mx-auto">Upload your first file for free — no sign-up needed.</p>
+        <p className="text-[#6B6B67] dark:text-[#A8A89F] mb-8 max-w-sm mx-auto">Upload your first file for free — no sign-up needed.</p>
 
         <div className="flex gap-3 justify-center flex-wrap">
           <button onClick={() => navigate('/dashboard')} className="btn-primary flex items-center gap-2 px-7 py-3.5 text-[15px] rounded-xl">
@@ -430,7 +430,7 @@ export default function LandingPage() {
         </div>
         </div>
 
-        <div className="max-w-5xl mx-auto mt-10 pt-5 border-t bord er-white/10 flex justify-between text-[11px]">
+        <div className="max-w-5xl mx-auto mt-10 pt-5 border-t border-white/10 flex justify-between text-[11px]">
           <span>© 2026 PDFEditorly. All rights reserved. By using PDFly, you agree to our Terms and Privacy Policy.</span>
         </div>
       </footer>

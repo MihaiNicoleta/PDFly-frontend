@@ -15,7 +15,7 @@ export default function StaticPageLayout({
   const navigate = useNavigate()
 
   return (
-    <div className="bg-bg min-h-screen">
+    <div className="bg-bg dark:bg-[#0F0F0E] min-h-screen text-[#1A1A18] dark:text-white transition-colors">
       <TopBar />
 
       <main className="max-w-3xl mx-auto px-6 pt-28 pb-20">
@@ -32,12 +32,12 @@ export default function StaticPageLayout({
         </h1>
 
         {subtitle && (
-          <p className="text-[#6B6B67] text-lg mb-8">
+          <p className="text-[#6B6B67] dark:text-[#A8A89F] text-lg mb-8">
             {subtitle}
           </p>
         )}
 
-        <div className="prose prose-sm max-w-none text-[#3D3D39]">
+        <div className="prose prose-sm max-w-none text-[#3D3D39] dark:text-[#D7D7D2]">
           {children}
         </div>
       </main>

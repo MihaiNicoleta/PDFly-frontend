@@ -997,7 +997,7 @@ export default function EditorPage() {
   if (!file) return null
 
   return (
-    <div className="bg-bg h-screen flex flex-col overflow-hidden">
+    <div className="bg-bg dark:bg-[#0F0F0E] h-screen flex flex-col overflow-hidden">
       <Helmet>
         <title>Edit PDF Document | PDFEditorly</title>
 
@@ -1018,7 +1018,7 @@ export default function EditorPage() {
       <TopBar variant="app" />
 
       <div className="grid grid-cols-[220px_1fr_260px] flex-1 overflow-hidden mt-14">
-        <aside className="border-r border-black/10 bg-white flex flex-col overflow-y-auto">
+        <aside className="border-r border-black/10 dark:border-white/10 bg-white dark:bg-[#171714] flex flex-col overflow-y-auto">
           <div className="p-3">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-[#A8A89F] px-2 py-2">Editing tools</p>
 
@@ -1031,9 +1031,9 @@ export default function EditorPage() {
                   setEditingId(null)
                   if (t.id === 'signature') setShowSigPad(true)
                 }}
-                className={`flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-[13px] transition-all mb-0.5 ${tool === t.id ? 'bg-primary-light text-primary-dark font-medium' : 'text-[#6B6B67] hover:bg-black/[0.04]'}`}
+                className={`flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-[13px] transition-all mb-0.5 ${tool === t.id ? 'bg-primary-light text-primary-dark font-medium' : 'text-[#6B6B67] dark:text-[#A8A89F] hover:bg-black/[0.04]'}`}
               >
-                <span className={`w-6 h-6 rounded-md flex items-center justify-center text-[11px] ${tool === t.id ? 'bg-primary-mid' : 'bg-canvas'}`}>{t.icon}</span>
+                <span className={`w-6 h-6 rounded-md flex items-center justify-center text-[11px] ${tool === t.id ? 'bg-primary-mid' : 'bg-canvas dark:bg-[#111110]'}`}>{t.icon}</span>
                 {t.label}
                 {t.badge && <span className="ml-auto text-[9px] font-semibold bg-warn text-[#7A5500] px-1.5 py-0.5 rounded-full">{t.badge}</span>}
               </button>
@@ -1045,9 +1045,9 @@ export default function EditorPage() {
               <button
                 key={op.id}
                 onClick={() => navigate(op.route)}
-                className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-[13px] text-[#6B6B67] hover:bg-black/[0.04] transition-all mb-0.5"
+                className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-[13px] text-[#6B6B67] dark:text-[#A8A89F] hover:bg-black/[0.04] transition-all mb-0.5"
               >
-                <span className="w-6 h-6 rounded-md bg-canvas flex items-center justify-center">{op.icon}</span>
+                <span className="w-6 h-6 rounded-md bg-canvas dark:bg-[#111110] flex items-center justify-center">{op.icon}</span>
                 {op.label}
                 {op.ai && <span className="ml-auto text-[9px] font-semibold bg-primary-light text-primary-dark px-1.5 py-0.5 rounded-full">AI</span>}
               </button>
@@ -1055,26 +1055,26 @@ export default function EditorPage() {
           </div>
         </aside>
 
-        <main className="flex flex-col bg-canvas overflow-hidden">
-          <div className="bg-white border-b border-black/10 px-3 py-1.5 flex items-center gap-1 flex-shrink-0 flex-wrap min-h-[44px]">
-            <button onClick={undo} disabled={histIdx <= 0} title="Ctrl+Z" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] disabled:opacity-30">
+        <main className="flex flex-col bg-canvas dark:bg-[#111110] overflow-hidden">
+          <div className="bg-white dark:bg-[#171714] border-b border-black/10 dark:border-white/10 px-3 py-1.5 flex items-center gap-1 flex-shrink-0 flex-wrap min-h-[44px]">
+            <button onClick={undo} disabled={histIdx <= 0} title="Ctrl+Z" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F] disabled:opacity-30">
               <Undo size={14} />
             </button>
-            <button onClick={redo} disabled={histIdx >= hist.length - 1} title="Ctrl+Y" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] disabled:opacity-30">
+            <button onClick={redo} disabled={histIdx >= hist.length - 1} title="Ctrl+Y" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F] disabled:opacity-30">
               <Redo size={14} />
             </button>
-            <button onClick={() => handleRotate('left')} title="Rotate current page left" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67]">↶</button>
-            <button onClick={() => handleRotate('right')} title="Rotate current page right" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67]">↷</button>
+            <button onClick={() => handleRotate('left')} title="Rotate current page left" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F]">↶</button>
+            <button onClick={() => handleRotate('right')} title="Rotate current page right" className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F]">↷</button>
             <div className="w-px h-5 bg-black/10 mx-0.5" />
 
             {tool === 'text' && (
               <>
-                <input type="color" value={tColor} onChange={e => setTColor(e.target.value)} className="w-7 h-7 rounded border border-black/10 p-0.5 cursor-pointer" title="Color" />
-                <select value={tSize} onChange={e => setTSize(+e.target.value)} className="text-xs border border-black/10 rounded px-1 py-1 bg-transparent">
+                <input type="color" value={tColor} onChange={e => setTColor(e.target.value)} className="w-7 h-7 rounded border border-black/10 dark:border-white/10 p-0.5 cursor-pointer" title="Color" />
+                <select value={tSize} onChange={e => setTSize(+e.target.value)} className="text-xs border border-black/10 dark:border-white/10 rounded px-1 py-1 bg-transparent">
                   {[10, 12, 14, 16, 18, 20, 24, 28, 32, 40].map(s => <option key={s}>{s}</option>)}
                 </select>
-                <button onClick={() => setTBold(b => !b)} className={`w-7 h-7 rounded font-bold text-xs flex items-center justify-center ${tBold ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67] hover:bg-black/[0.06]'}`}>B</button>
-                <button onClick={() => setTItal(b => !b)} className={`w-7 h-7 rounded italic text-xs flex items-center justify-center ${tItal ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67] hover:bg-black/[0.06]'}`}>I</button>
+                <button onClick={() => setTBold(b => !b)} className={`w-7 h-7 rounded font-bold text-xs flex items-center justify-center ${tBold ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67] dark:text-[#A8A89F] hover:bg-black/[0.06]'}`}>B</button>
+                <button onClick={() => setTItal(b => !b)} className={`w-7 h-7 rounded italic text-xs flex items-center justify-center ${tItal ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67] dark:text-[#A8A89F] hover:bg-black/[0.06]'}`}>I</button>
                 <div className="w-px h-5 bg-black/10 mx-0.5" />
               </>
             )}
@@ -1091,10 +1091,10 @@ export default function EditorPage() {
             {tool === 'shapes' && (
               <>
                 {(['rect', 'ellipse', 'line', 'arrow'] as ShapeType[]).map(s => (
-                  <button key={s} onClick={() => setShapeKind(s)} className={`px-2 py-1 rounded text-[11px] capitalize ${shapeKind === s ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67] hover:bg-black/[0.06]'}`}>{s}</button>
+                  <button key={s} onClick={() => setShapeKind(s)} className={`px-2 py-1 rounded text-[11px] capitalize ${shapeKind === s ? 'bg-primary-light text-primary-dark' : 'text-[#6B6B67] dark:text-[#A8A89F] hover:bg-black/[0.06]'}`}>{s}</button>
                 ))}
-                <input type="color" value={shapeStroke} onChange={e => setShapeStroke(e.target.value)} className="w-7 h-7 rounded border border-black/10 p-0.5 cursor-pointer" />
-                <select value={shapeW} onChange={e => setShapeW(+e.target.value)} className="text-xs border border-black/10 rounded px-1 py-1 bg-transparent">
+                <input type="color" value={shapeStroke} onChange={e => setShapeStroke(e.target.value)} className="w-7 h-7 rounded border border-black/10 dark:border-white/10 p-0.5 cursor-pointer" />
+                <select value={shapeW} onChange={e => setShapeW(+e.target.value)} className="text-xs border border-black/10 dark:border-white/10 rounded px-1 py-1 bg-transparent">
                   {[1, 2, 3, 4, 6].map(w => <option key={w} value={w}>{w}px</option>)}
                 </select>
                 <div className="w-px h-5 bg-black/10 mx-0.5" />
@@ -1103,7 +1103,7 @@ export default function EditorPage() {
 
             {tool === 'draw' && (
               <>
-                <input type="color" value={drawColor} onChange={e => setDrawColor(e.target.value)} className="w-7 h-7 rounded border border-black/10 p-0.5 cursor-pointer" />
+                <input type="color" value={drawColor} onChange={e => setDrawColor(e.target.value)} className="w-7 h-7 rounded border border-black/10 dark:border-white/10 p-0.5 cursor-pointer" />
                 {[1, 2, 3, 5, 8].map(w => (
                   <button key={w} onClick={() => setDrawWidth(w)} className={`w-7 h-7 rounded flex items-center justify-center ${drawWidth === w ? 'bg-primary-light' : 'hover:bg-black/[0.06]'}`}>
                     <div className="rounded-full bg-[#1A1A18]" style={{ width: w + 3, height: w + 3 }} />
@@ -1113,13 +1113,13 @@ export default function EditorPage() {
               </>
             )}
 
-            <button onClick={() => setZoom(z => Math.max(0.4, +(z - 0.1).toFixed(1)))} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67]"><ZoomOut size={14} /></button>
-            <span className="font-mono text-[11px] text-[#6B6B67] w-10 text-center">{Math.round(zoom * 100)}%</span>
-            <button onClick={() => setZoom(z => Math.min(3, +(z + 0.1).toFixed(1)))} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67]"><ZoomIn size={14} /></button>
+            <button onClick={() => setZoom(z => Math.max(0.4, +(z - 0.1).toFixed(1)))} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F]"><ZoomOut size={14} /></button>
+            <span className="font-mono text-[11px] text-[#6B6B67] dark:text-[#A8A89F] w-10 text-center">{Math.round(zoom * 100)}%</span>
+            <button onClick={() => setZoom(z => Math.min(3, +(z + 0.1).toFixed(1)))} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F]"><ZoomIn size={14} /></button>
             <div className="w-px h-5 bg-black/10 mx-0.5" />
-            <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] disabled:opacity-30"><ChevronLeft size={14} /></button>
-            <span className="font-mono text-[11px] text-[#6B6B67]">{currentPage}/{numPages}</span>
-            <button onClick={() => setCurrentPage(p => Math.min(numPages, p + 1))} disabled={currentPage === numPages} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] disabled:opacity-30"><ChevronRight size={14} /></button>
+            <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F] disabled:opacity-30"><ChevronLeft size={14} /></button>
+            <span className="font-mono text-[11px] text-[#6B6B67] dark:text-[#A8A89F]">{currentPage}/{numPages}</span>
+            <button onClick={() => setCurrentPage(p => Math.min(numPages, p + 1))} disabled={currentPage === numPages} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F] disabled:opacity-30"><ChevronRight size={14} /></button>
 
             <div className="ml-auto flex gap-1.5">
               <button onClick={() => addToast('success', 'Saved!')} className="btn-ghost flex items-center gap-1 py-1.5 px-3 text-xs"><Save size={13} />Save</button>
@@ -1132,7 +1132,7 @@ export default function EditorPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
-                  <p className="text-sm text-[#6B6B67]">Loading PDF...</p>
+                  <p className="text-sm text-[#6B6B67] dark:text-[#A8A89F]">Loading PDF...</p>
                 </div>
               </div>
             ) : (
@@ -1174,13 +1174,13 @@ export default function EditorPage() {
 
                 <div className="flex gap-2 pb-2 flex-shrink-0">
                   {Array.from({ length: numPages }, (_, i) => i + 1).map(p => (
-                    <button key={p} onClick={() => setCurrentPage(p)} className={`flex-shrink-0 w-14 border-2 rounded bg-white p-1 transition-all ${p === currentPage ? 'border-primary shadow-sm' : 'border-black/10 hover:border-black/20'}`}>
+                    <button key={p} onClick={() => setCurrentPage(p)} className={`flex-shrink-0 w-14 border-2 rounded bg-white dark:bg-[#171714] p-1 transition-all ${p === currentPage ? 'border-primary shadow-sm' : 'border-black/10 dark:border-white/10 hover:border-black/20'}`}>
                       <div className="aspect-[3/4] flex flex-col gap-1 justify-center">
                         <div className="h-1 bg-[#D0CEC4] rounded w-3/4 mx-auto" />
                         <div className="h-0.5 bg-[#E8E6DE] rounded" />
                         <div className="h-0.5 bg-[#E8E6DE] rounded w-4/5" />
                       </div>
-                      <p className="text-[8px] text-center text-[#6B6B67] mt-1 font-mono">{p}</p>
+                      <p className="text-[8px] text-center text-[#6B6B67] dark:text-[#A8A89F] mt-1 font-mono">{p}</p>
                     </button>
                   ))}
                 </div>
@@ -1189,24 +1189,24 @@ export default function EditorPage() {
           </div>
         </main>
 
-        <aside className="border-l border-black/10 bg-white flex flex-col overflow-y-auto">
+        <aside className="border-l border-black/10 dark:border-white/10 bg-white dark:bg-[#171714] flex flex-col overflow-y-auto">
           <div className="p-3">
             <div className="bg-primary-light rounded-xl px-3 py-2 mb-3 flex items-center gap-2 text-sm text-primary-dark font-medium">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse-dot" />
               {pdfLoading ? 'Loading...' : `${pageAnns.length} elements · pg ${currentPage}`}
             </div>
 
-            <div className="bg-bg rounded-xl p-3 mb-3 border border-black/10">
+            <div className="bg-bg dark:bg-[#0F0F0E] rounded-xl p-3 mb-3 border border-black/10 dark:border-white/10">
               <p className="text-xs font-semibold truncate mb-1" title={file.name}>{file.name}</p>
-              <div className="flex justify-between text-[11px] text-[#6B6B67]">
+              <div className="flex justify-between text-[11px] text-[#6B6B67] dark:text-[#A8A89F]">
                 <span>{formatBytes(file.size)}</span>
                 <span>{numPages} pages</span>
               </div>
             </div>
 
-            <div className="flex gap-1 mb-3 bg-bg rounded-lg p-0.5 border border-black/10">
+            <div className="flex gap-1 mb-3 bg-bg dark:bg-[#0F0F0E] rounded-lg p-0.5 border border-black/10 dark:border-white/10">
               {(['props', 'compress', 'meta'] as const).map(t => (
-                <button key={t} onClick={() => setRightTab(t)} className={`flex-1 py-1 rounded-md text-[10px] font-medium transition-colors ${rightTab === t ? 'bg-white text-[#1A1A18] shadow-sm' : 'text-[#6B6B67]'}`}>
+                <button key={t} onClick={() => setRightTab(t)} className={`flex-1 py-1 rounded-md text-[10px] font-medium transition-colors ${rightTab === t ? 'bg-white dark:bg-[#171714] text-[#1A1A18] shadow-sm' : 'text-[#6B6B67] dark:text-[#A8A89F]'}`}>
                   {t === 'props' ? 'Props' : t === 'compress' ? 'Size' : 'Info'}
                 </button>
               ))}
@@ -1225,17 +1225,17 @@ export default function EditorPage() {
                           <>
                             <div className="grid grid-cols-2 gap-2">
                               <div>
-                                <label className="text-[10px] text-[#6B6B67] block mb-1">Size</label>
+                                <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Size</label>
                                 <input type="number" value={(selAnn as TextAnn).fontSize} onChange={e => push(anns.map(a => a.id === sel ? { ...a, fontSize: +e.target.value } : a))} className="input-field text-xs" />
                               </div>
                               <div>
-                                <label className="text-[10px] text-[#6B6B67] block mb-1">Color</label>
+                                <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Color</label>
                                 <input type="color" value={(selAnn as TextAnn).color} onChange={e => push(anns.map(a => a.id === sel ? { ...a, color: e.target.value } : a))} className="input-field h-8 p-1 cursor-pointer" />
                               </div>
                             </div>
                             <div className="flex gap-2">
-                              <button onClick={() => push(anns.map(a => a.id === sel ? { ...a, bold: !(a as TextAnn).bold } : a))} className={`flex-1 py-1.5 text-xs font-bold rounded-lg border ${(selAnn as TextAnn).bold ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 text-[#6B6B67]'}`}>Bold</button>
-                              <button onClick={() => push(anns.map(a => a.id === sel ? { ...a, italic: !(a as TextAnn).italic } : a))} className={`flex-1 py-1.5 text-xs italic rounded-lg border ${(selAnn as TextAnn).italic ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 text-[#6B6B67]'}`}>Italic</button>
+                              <button onClick={() => push(anns.map(a => a.id === sel ? { ...a, bold: !(a as TextAnn).bold } : a))} className={`flex-1 py-1.5 text-xs font-bold rounded-lg border ${(selAnn as TextAnn).bold ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 dark:border-white/10 text-[#6B6B67] dark:text-[#A8A89F]'}`}>Bold</button>
+                              <button onClick={() => push(anns.map(a => a.id === sel ? { ...a, italic: !(a as TextAnn).italic } : a))} className={`flex-1 py-1.5 text-xs italic rounded-lg border ${(selAnn as TextAnn).italic ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 dark:border-white/10 text-[#6B6B67] dark:text-[#A8A89F]'}`}>Italic</button>
                             </div>
                             <button onClick={() => { setSel(sel); setEditingId(sel) }} className="w-full py-1.5 text-xs rounded-lg border border-primary bg-primary-light text-primary-dark">✎ Edit text content</button>
                           </>
@@ -1243,7 +1243,7 @@ export default function EditorPage() {
 
                         {selAnn.kind === 'highlight' && (
                           <>
-                            <label className="text-[10px] text-[#6B6B67] block mb-1.5">Highlight color</label>
+                            <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1.5">Highlight color</label>
                             <div className="flex gap-1.5 flex-wrap">
                               {HL_COLORS.map(c => (
                                 <button key={c} onClick={() => push(anns.map(a => a.id === sel ? { ...a, color: c } : a))} className={`w-6 h-6 rounded-full border-2 ${(selAnn as HlAnn).color === c ? 'border-primary scale-110' : 'border-transparent'}`} style={{ background: c.replace(/[\d.]+\)$/, '1)') }} />
@@ -1255,22 +1255,22 @@ export default function EditorPage() {
                         {selAnn.kind === 'shape' && (
                           <div className="grid grid-cols-2 gap-2">
                             <div>
-                              <label className="text-[10px] text-[#6B6B67] block mb-1">Stroke</label>
+                              <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Stroke</label>
                               <input type="color" value={(selAnn as ShapeAnn).strokeColor} onChange={e => push(anns.map(a => a.id === sel ? { ...a, strokeColor: e.target.value } : a))} className="input-field h-8 p-1 cursor-pointer" />
                             </div>
                             <div>
-                              <label className="text-[10px] text-[#6B6B67] block mb-1">Width</label>
+                              <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Width</label>
                               <input type="number" min={1} max={10} value={(selAnn as ShapeAnn).strokeWidth} onChange={e => push(anns.map(a => a.id === sel ? { ...a, strokeWidth: +e.target.value } : a))} className="input-field text-xs" />
                             </div>
                           </div>
                         )}
 
                         <div className="flex justify-between text-xs mt-1">
-                          <span className="text-[#6B6B67]">Position</span>
+                          <span className="text-[#6B6B67] dark:text-[#A8A89F]">Position</span>
                           <span className="font-mono">{Math.round(selAnn.x)}, {Math.round(selAnn.y)}</span>
                         </div>
                         <div className="flex justify-between text-xs">
-                          <span className="text-[#6B6B67]">Size</span>
+                          <span className="text-[#6B6B67] dark:text-[#A8A89F]">Size</span>
                           <span className="font-mono">{Math.round(selAnn.w)} × {Math.round(selAnn.h)}</span>
                         </div>
                         <button onClick={() => { push(anns.filter(a => a.id !== sel)); setSel(null) }} className="w-full mt-1 py-1.5 rounded-lg border border-red-200 text-red-500 text-xs hover:bg-red-50 flex items-center justify-center gap-1">
@@ -1286,11 +1286,11 @@ export default function EditorPage() {
                       <div className="panel-body">
                         <div className="grid grid-cols-2 gap-2">
                           <div>
-                            <label className="text-[10px] text-[#6B6B67] block mb-1">Size</label>
+                            <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Size</label>
                             <input type="number" value={tSize} onChange={e => setTSize(+e.target.value)} className="input-field text-xs" />
                           </div>
                           <div>
-                            <label className="text-[10px] text-[#6B6B67] block mb-1">Color</label>
+                            <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Color</label>
                             <input type="color" value={tColor} onChange={e => setTColor(e.target.value)} className="input-field h-8 p-1 cursor-pointer" />
                           </div>
                         </div>
@@ -1302,11 +1302,11 @@ export default function EditorPage() {
                     <div className="panel">
                       <div className="panel-head">Draw options</div>
                       <div className="panel-body">
-                        <label className="text-[10px] text-[#6B6B67] block mb-1.5">Color</label>
+                        <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1.5">Color</label>
                         <div className="flex gap-1.5 flex-wrap mb-3">
                           {PEN_COLORS.map(c => <button key={c} onClick={() => setDrawColor(c)} className={`w-6 h-6 rounded-full border-2 ${drawColor === c ? 'border-primary scale-110' : 'border-transparent'}`} style={{ background: c }} />)}
                         </div>
-                        <label className="text-[10px] text-[#6B6B67] block mb-1">Width: {drawWidth}px</label>
+                        <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Width: {drawWidth}px</label>
                         <input type="range" min={1} max={12} value={drawWidth} onChange={e => setDrawWidth(+e.target.value)} className="w-full accent-primary" />
                       </div>
                     </div>
@@ -1318,33 +1318,33 @@ export default function EditorPage() {
                       <div className="panel-body">
                         <div className="grid grid-cols-2 gap-1.5 mb-2">
                           {(['rect', 'ellipse', 'line', 'arrow'] as ShapeType[]).map(s => (
-                            <button key={s} onClick={() => setShapeKind(s)} className={`py-1.5 text-xs rounded-lg border capitalize ${shapeKind === s ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 text-[#6B6B67]'}`}>{s}</button>
+                            <button key={s} onClick={() => setShapeKind(s)} className={`py-1.5 text-xs rounded-lg border capitalize ${shapeKind === s ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 dark:border-white/10 text-[#6B6B67] dark:text-[#A8A89F]'}`}>{s}</button>
                           ))}
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           <div>
-                            <label className="text-[10px] text-[#6B6B67] block mb-1">Stroke</label>
+                            <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Stroke</label>
                             <input type="color" value={shapeStroke} onChange={e => setShapeStroke(e.target.value)} className="input-field h-8 p-1 cursor-pointer" />
                           </div>
                           <div>
-                            <label className="text-[10px] text-[#6B6B67] block mb-1">Width</label>
+                            <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1">Width</label>
                             <input type="number" min={1} max={8} value={shapeW} onChange={e => setShapeW(+e.target.value)} className="input-field text-xs" />
                           </div>
                         </div>
-                        <label className="text-[10px] text-[#6B6B67] block mb-1 mt-2">Fill</label>
+                        <label className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F] block mb-1 mt-2">Fill</label>
                         <div className="flex items-center gap-2">
-                          <input type="color" value={shapeFill === 'transparent' ? '#ffffff' : shapeFill} onChange={e => setShapeFill(e.target.value)} className="w-7 h-7 rounded border border-black/10 p-0.5 cursor-pointer" />
-                          <button onClick={() => setShapeFill('transparent')} className={`text-[10px] px-2 py-1 rounded border ${shapeFill === 'transparent' ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 text-[#6B6B67]'}`}>No fill</button>
+                          <input type="color" value={shapeFill === 'transparent' ? '#ffffff' : shapeFill} onChange={e => setShapeFill(e.target.value)} className="w-7 h-7 rounded border border-black/10 dark:border-white/10 p-0.5 cursor-pointer" />
+                          <button onClick={() => setShapeFill('transparent')} className={`text-[10px] px-2 py-1 rounded border ${shapeFill === 'transparent' ? 'border-primary bg-primary-light text-primary-dark' : 'border-black/10 dark:border-white/10 text-[#6B6B67] dark:text-[#A8A89F]'}`}>No fill</button>
                         </div>
                       </div>
                     </div>
                   )}
 
-                  <div className="bg-bg rounded-xl p-3 border border-black/10 text-[11px]">
+                  <div className="bg-bg dark:bg-[#0F0F0E] rounded-xl p-3 border border-black/10 dark:border-white/10 text-[11px]">
                     <p className="font-medium text-[#1A1A18] mb-1.5">Shortcuts</p>
                     {[['Ctrl+Z', 'Undo'], ['Ctrl+Y', 'Redo'], ['Ctrl+S', 'Save'], ['Delete', 'Remove selected'], ['Esc', 'Deselect'], ['Double click', 'Edit text']].map(([k, v]) => (
-                      <div key={k} className="flex justify-between py-0.5 text-[#6B6B67]">
-                        <kbd className="bg-white border border-black/10 rounded px-1.5 text-[9px] font-mono">{k}</kbd>
+                      <div key={k} className="flex justify-between py-0.5 text-[#6B6B67] dark:text-[#A8A89F]">
+                        <kbd className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded px-1.5 text-[9px] font-mono">{k}</kbd>
                         <span className="text-[10px]">{v}</span>
                       </div>
                     ))}
@@ -1357,8 +1357,8 @@ export default function EditorPage() {
                   <div className="panel">
                     <div className="panel-head">Compression estimate</div>
                     <div className="panel-body">
-                      <div className="flex justify-between text-xs"><span className="text-[#6B6B67]">Original</span><span className="font-medium">{formatBytes(file.size)}</span></div>
-                      <div className="flex justify-between text-xs"><span className="text-[#6B6B67]">Estimated</span><span className="font-medium text-primary">~{formatBytes(file.size * 0.3)}</span></div>
+                      <div className="flex justify-between text-xs"><span className="text-[#6B6B67] dark:text-[#A8A89F]">Original</span><span className="font-medium">{formatBytes(file.size)}</span></div>
+                      <div className="flex justify-between text-xs"><span className="text-[#6B6B67] dark:text-[#A8A89F]">Estimated</span><span className="font-medium text-primary">~{formatBytes(file.size * 0.3)}</span></div>
                       <div className="h-1.5 bg-black/[0.07] rounded-full"><div className="h-full w-[70%] bg-primary rounded-full" /></div>
                       <button onClick={() => navigate('/tools/compress')} className="btn-primary w-full py-2 text-xs mt-1">Compress →</button>
                     </div>
@@ -1369,7 +1369,7 @@ export default function EditorPage() {
                 <div className="panel">
                   <div className="panel-head">Image tool</div>
                   <div className="panel-body">
-                    <p className="text-xs text-[#6B6B67] leading-relaxed">
+                    <p className="text-xs text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed">
                       Click anywhere on the PDF page, then choose an image from your computer.
                     </p>
                   </div>
@@ -1383,7 +1383,7 @@ export default function EditorPage() {
                     <div className="panel-body">
                       {[['Name', file.name], ['Size', formatBytes(file.size)], ['Pages', String(numPages)], ['Current', String(currentPage)], ['Elements', String(anns.length)], ['Zoom', `${Math.round(zoom * 100)}%`]].map(([l, v]) => (
                         <div key={l} className="flex justify-between text-xs py-0.5">
-                          <span className="text-[#6B6B67]">{l}</span>
+                          <span className="text-[#6B6B67] dark:text-[#A8A89F]">{l}</span>
                           <span className="font-medium truncate max-w-[120px]" title={v}>{v}</span>
                         </div>
                       ))}

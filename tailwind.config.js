@@ -1,13 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       fontFamily: {
-        display: ['Syne', 'sans-serif'],
-        sans: ['DM Sans', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-      },
+      sans: ['Inter', 'sans-serif'],
+      display: ['Sora', 'sans-serif'],
+    },
       colors: {
         primary: {
           DEFAULT: '#1D9E75',

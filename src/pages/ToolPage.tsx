@@ -429,46 +429,28 @@ export default function ToolPage() {
   }
 
   return (
-    <div className="bg-bg min-h-screen">
+    <div className="bg-bg dark:bg-[#0F0F0E] min-h-screen text-[#1A1A18] dark:text-white">
           <Helmet>
             <title>{meta.seoTitle}</title>
 
-            <meta
-              name="description"
-              content={meta.seoDesc}
-            />
+            <meta name="description" content={meta.seoDesc}/>
 
-            <meta
-              property="og:title"
-              content={meta.seoTitle}
-            />
+            <meta property="og:title" content={meta.seoTitle}/>
 
-            <meta
-              property="og:description"
-              content={meta.seoDesc}
-            />
+            <meta property="og:description" content={meta.seoDesc}/>
 
-            <meta
-              property="og:type"
-              content="website"
-            />
+            <meta property="og:type" content="website"/>
 
-            <meta
-              property="og:url"
-              content={`https://www.pdfeditorly.com/tools/${tool}`}
-            />
+            <meta property="og:url" content={`https://www.pdfeditorly.com/tools/${tool}`}/>
 
-            <link
-              rel="canonical"
-              href={`https://www.pdfeditorly.com/tools/${tool}`}
-            />
+            <link rel="canonical" href={`https://www.pdfeditorly.com/tools/${tool}`}/>
           </Helmet>
       <TopBar variant="app" />
 
       <div className="max-w-2xl mx-auto px-6 pt-24 pb-16">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-sm text-[#6B6B67] hover:text-[#1A1A18] mb-8 transition-colors"
+          className="flex items-center gap-1.5 text-sm text-[#6B6B67] dark:text-[#A8A89F] hover:text-[#1A1A18] dark:hover:text-white mb-8 transition-colors"
         >
           <ArrowLeft size={15} />
           Back
@@ -485,21 +467,21 @@ export default function ToolPage() {
               {meta.title}
             </h1>
           </div>
-          <p className="text-[#6B6B67]">{meta.desc}</p>
+          <p className="text-[#6B6B67] dark:text-[#A8A89F]">{meta.desc}</p>
         </motion.div>
 
         {tool !== 'merge' ? (
           loadedFiles.length === 0 ? (
             <UploadZone onUpload={handleUpload} className="mb-6" />
           ) : (
-            <div className="bg-white border border-black/10 rounded-2xl p-4 mb-6 flex items-center justify-between">
+            <div className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-2xl p-4 mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-primary-light rounded-xl flex items-center justify-center text-lg">
                   {loadedFiles[0].name.match(/\.(jpg|jpeg|png)$/i) ? '🖼️' : '📄'}
                 </div>
                 <div>
                   <p className="text-sm font-medium">{loadedFiles[0].name}</p>
-                  <p className="text-xs text-[#6B6B67]">
+                  <p className="text-xs text-[#6B6B67] dark:text-[#A8A89F]">
                     {formatBytes(loadedFiles[0].size)}
                     {loadedFiles[0].pageCount ? ` · ${loadedFiles[0].pageCount} pages` : ''}
                   </p>
@@ -512,7 +494,7 @@ export default function ToolPage() {
                   setDone(false)
                   setOcrResult('')
                 }}
-                className="p-1.5 rounded-lg hover:bg-red-50 text-[#6B6B67] hover:text-red-500 transition-colors"
+                className="p-1.5 rounded-lg hover:bg-red-50 text-[#6B6B67] dark:text-[#A8A89F] hover:text-red-500 transition-colors"
               >
                 <Trash2 size={15} />
               </button>
@@ -523,10 +505,10 @@ export default function ToolPage() {
             {loadedFiles.map((file, index) => (
               <div
                 key={file.id}
-                className="bg-white border border-black/10 rounded-xl p-3 mb-2 flex items-center justify-between"
+                className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-xl p-3 mb-2 flex items-center justify-between"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[#6B6B67] font-mono text-xs w-4">
+                  <span className="text-[#6B6B67] dark:text-[#A8A89F] font-mono text-xs w-4">
                     {index + 1}.
                   </span>
                   <div className="w-8 h-8 bg-primary-light rounded-lg flex items-center justify-center text-sm">
@@ -534,7 +516,7 @@ export default function ToolPage() {
                   </div>
                   <div>
                     <p className="text-xs font-medium">{file.name}</p>
-                    <p className="text-[10px] text-[#6B6B67]">
+                    <p className="text-[10px] text-[#6B6B67] dark:text-[#A8A89F]">
                       {formatBytes(file.size)}
                     </p>
                   </div>
@@ -542,7 +524,7 @@ export default function ToolPage() {
 
                 <button
                   onClick={() => setUploadedFiles(prev => prev.filter(id => id !== file.id))}
-                  className="p-1 rounded hover:bg-red-50 text-[#6B6B67] hover:text-red-500"
+                  className="p-1 rounded hover:bg-red-50 text-[#6B6B67] dark:text-[#A8A89F] hover:text-red-500"
                 >
                   <Trash2 size={13} />
                 </button>
@@ -552,55 +534,55 @@ export default function ToolPage() {
             <UploadZone onUpload={handleUpload} compact className="mt-2" />
 
             {loadedFiles.length > 0 && (
-              <div className="flex items-center gap-2 mt-2 text-xs text-[#6B6B67]">
+              <div className="flex items-center gap-2 mt-2 text-xs text-[#6B6B67] dark:text-[#A8A89F]">
                 <Plus size={12} />
                 Add more files above to merge
               </div>
             )}
           </div>
         )}
-<div className="mb-6 text-sm text-[#6B6B67] leading-relaxed">
-  {tool === 'merge' && (
-    <p>
-      Merge PDF files online for free with PDFEditorly.
-      Combine multiple PDF documents into one secure file directly in your browser.
-      No installation or signup required.
-    </p>
-  )}
+      <div className="mb-6 text-sm text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed">
+        {tool === 'merge' && (
+          <p>
+            Merge PDF files online for free with PDFEditorly.
+            Combine multiple PDF documents into one secure file directly in your browser.
+            No installation or signup required.
+          </p>
+        )}
 
-  {tool === 'compress' && (
-    <p>
-      Compress PDF files online for free.
-      Reduce PDF file size quickly while preserving document quality.
-    </p>
-  )}
+        {tool === 'compress' && (
+          <p>
+            Compress PDF files online for free.
+            Reduce PDF file size quickly while preserving document quality.
+          </p>
+        )}
 
-  {tool === 'edit' && (
-    <p>
-      Edit PDF documents online for free with PDFEditorly.
-      Add text, annotations, signatures and shapes directly in your browser.
-    </p>
-  )}
+        {tool === 'edit' && (
+          <p>
+            Edit PDF documents online for free with PDFEditorly.
+            Add text, annotations, signatures and shapes directly in your browser.
+          </p>
+        )}
 
-  {tool === 'split' && (
-    <p>
-      Split PDF files online and extract specific pages or page ranges instantly.
-    </p>
-  )}
+        {tool === 'split' && (
+          <p>
+            Split PDF files online and extract specific pages or page ranges instantly.
+          </p>
+        )}
 
-  {tool === 'convert' && (
-    <p>
-      Convert PDF files to JPG, PNG or DOCX online for free.
-      You can also convert images into PDF documents.
-    </p>
-  )}
-</div>
+        {tool === 'convert' && (
+          <p>
+            Convert PDF files to JPG, PNG or DOCX online for free.
+            You can also convert images into PDF documents.
+          </p>
+        )}
+      </div>
 
         {loadedFiles.length > 0 && !done && (
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white border border-black/10 rounded-2xl p-5 mb-5"
+            className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-2xl p-5 mb-5"
           >
             {tool === 'compress' && (
               <div>
@@ -614,7 +596,7 @@ export default function ToolPage() {
                       className={`py-2 rounded-lg border text-sm font-medium capitalize transition-all ${
                         quality === option
                           ? 'border-primary bg-primary-light text-primary-dark'
-                          : 'border-black/10 text-[#6B6B67] hover:border-black/20'
+                          : 'border-black/10 dark:border-white/10 text-[#6B6B67] dark:text-[#A8A89F] hover:border-black/20'
                       }`}
                     >
                       {option}
@@ -650,7 +632,7 @@ export default function ToolPage() {
                 className="input-field mb-3"
               />
 
-              <label className="text-xs text-[#6B6B67] mb-1 block">
+              <label className="text-xs text-[#6B6B67] dark:text-[#A8A89F] mb-1 block">
                 Opacity: {Math.round(watermarkOpacity * 100)}%
               </label>
 
@@ -684,7 +666,7 @@ export default function ToolPage() {
             Enter page numbers separated by commas. You can also use ranges like <strong>2-5</strong>.
           </div>
 
-          <p className="text-xs text-[#6B6B67] mt-2">
+          <p className="text-xs text-[#6B6B67] dark:text-[#A8A89F] mt-2">
             Document has {loadedFiles[0]?.pageCount} pages.
           </p>
         </div>
@@ -695,7 +677,7 @@ export default function ToolPage() {
                 Page numbering options
               </p>
 
-              <label className="text-xs text-[#6B6B67] block mb-1">
+              <label className="text-xs text-[#6B6B67] dark:text-[#A8A89F] block mb-1">
                 Start from
               </label>
 
@@ -709,7 +691,7 @@ export default function ToolPage() {
                 className="input-field mb-3"
               />
 
-              <label className="text-xs text-[#6B6B67] block mb-1">
+              <label className="text-xs text-[#6B6B67] dark:text-[#A8A89F] block mb-1">
                 Position
               </label>
 
@@ -736,7 +718,7 @@ export default function ToolPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs text-[#6B6B67] mb-1 block">
+                    <label className="text-xs text-[#6B6B67] dark:text-[#A8A89F] mb-1 block">
                       From page
                     </label>
                     <input
@@ -755,7 +737,7 @@ export default function ToolPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-[#6B6B67] mb-1 block">
+                    <label className="text-xs text-[#6B6B67] dark:text-[#A8A89F] mb-1 block">
                       To page
                     </label>
                     <input
@@ -774,7 +756,7 @@ export default function ToolPage() {
                   </div>
                 </div>
 
-                <p className="text-xs text-[#6B6B67] mt-2">
+                <p className="text-xs text-[#6B6B67] dark:text-[#A8A89F] mt-2">
                   Document has {loadedFiles[0]?.pageCount} pages total
                 </p>
               </div>
@@ -792,7 +774,7 @@ export default function ToolPage() {
                       className={`py-2 rounded-lg border text-sm font-medium uppercase transition-all ${
                         convertFormat === format
                           ? 'border-primary bg-primary-light text-primary-dark'
-                          : 'border-black/10 text-[#6B6B67] hover:border-black/20'
+                          : 'border-black/10 dark:border-white/10 text-[#6B6B67] dark:text-[#A8A89F] hover:border-black/20'
                       }`}
                     >
                       {format}
@@ -822,7 +804,7 @@ export default function ToolPage() {
                   />
                   <button
                     onClick={() => setShowPw(value => !value)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6B67]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6B67] dark:text-[#A8A89F]"
                   >
                     {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -875,7 +857,7 @@ export default function ToolPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-5"
           >
-            <div className="bg-white border border-black/10 rounded-2xl p-5">
+            <div className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-2xl p-5">
               <div className="flex items-center justify-between mb-3">
                 <p className="text-sm font-semibold">Extracted text</p>
                 <button
@@ -889,7 +871,7 @@ export default function ToolPage() {
                 </button>
               </div>
 
-              <pre className="text-xs text-[#6B6B67] font-mono whitespace-pre-wrap leading-relaxed bg-bg rounded-xl p-3 border border-black/10">
+              <pre className="text-xs text-[#6B6B67] dark:text-[#A8A89F] font-mono whitespace-pre-wrap leading-relaxed bg-bg dark:bg-[#0F0F0E] rounded-xl p-3 border border-black/10 dark:border-white/10">
                 {ocrResult}
               </pre>
             </div>
@@ -938,7 +920,7 @@ export default function ToolPage() {
             [ Advertisement ]
           </p>
           <p className="text-xs text-[#A8A89F]">
-            Replace with Google AdSense — <code className="bg-bg px-1 rounded">300×250</code>
+            Replace with Google AdSense — <code className="bg-bg dark:bg-[#0F0F0E] px-1 rounded">300×250</code>
           </p>
         </div>
       </div>

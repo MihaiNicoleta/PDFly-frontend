@@ -59,6 +59,22 @@ const ARTICLES = {
             Usually no. Compression mainly reduces image size and optimizes internal
             PDF data.
         </p>
+        <div className="mt-10 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+            <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+                Try this tool online
+            </h3>
+
+            <p className="text-[#42695D] dark:text-white/65 mb-4">
+                Use PDFEditorly directly in your browser. No installation required.
+            </p>
+
+            <a
+                href="/tools/compress"
+                className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+            >
+                Open Compress PDF Tool
+            </a>
+            </div>
         </>
     ),
     },
@@ -87,6 +103,22 @@ const ARTICLES = {
           <li>Run OCR.</li>
           <li>Copy the extracted text.</li>
         </ol>
+        <div className="mt-10 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+            <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+                Try this tool online
+            </h3>
+
+            <p className="text-[#42695D] dark:text-white/65 mb-4">
+                Use PDFEditorly directly in your browser. No installation required.
+            </p>
+
+            <a
+                href="/tools/ocr"
+                className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+            >
+                Open OCR Tool
+            </a>
+            </div>
       </>
     ),
   },
@@ -113,6 +145,22 @@ const ARTICLES = {
           Use PDF when you want a document to look the same everywhere. Use DOCX
           when you want the document to remain editable.
         </p>
+        <div className="mt-10 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+        <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+            Try this tool online
+        </h3>
+
+        <p className="text-[#42695D] dark:text-white/65 mb-4">
+            Use PDFEditorly directly in your browser. No installation required.
+        </p>
+
+        <a
+            href="/tools/convert"
+            className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+        >
+            Open Convert PDF Tool
+        </a>
+        </div>
       </>
     ),
   },
@@ -141,6 +189,22 @@ const ARTICLES = {
           <li>Enter your watermark text.</li>
           <li>Download the watermarked PDF.</li>
         </ol>
+        <div className="mt-10 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+        <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+            Try this tool online
+        </h3>
+
+        <p className="text-[#42695D] dark:text-white/65 mb-4">
+            Use PDFEditorly directly in your browser. No installation required.
+        </p>
+
+        <a
+            href="/tools/watermark"
+            className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+        >
+            Open Add Watermark Tool
+        </a>
+        </div>
       </>
     ),
   },

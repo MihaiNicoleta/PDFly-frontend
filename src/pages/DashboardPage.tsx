@@ -66,9 +66,9 @@ export default function DashboardPage() {
       </Helmet>
       <TopBar variant="app" />
 
-      <div className="grid grid-cols-[220px_1fr] h-screen pt-14">
+      <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] min-h-screen pt-14">
         {/* ── SIDEBAR ── */}
-        <aside className="border-r border-black/10 dark:border-white/10 bg-white dark:bg-[#171714] flex flex-col overflow-y-auto">
+        <aside className="hidden md:flex border-r border-black/10 dark:border-white/10 bg-white dark:bg-[#171714] flex-col overflow-y-auto">
           <div className="p-4">
             {/* storage indicator */}
             <div className="bg-bg dark:bg-[#0F0F0E] rounded-xl p-3 mb-4 border border-black/10 dark:border-white/10">
@@ -124,9 +124,9 @@ export default function DashboardPage() {
         </aside>
 
         {/* ── MAIN CONTENT ── */}
-        <main className="p-7 overflow-y-auto">
+        <main className="p-4 md:p-7 overflow-y-auto">
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
             {[
               { label: 'Total files', value: files.length, sub: 'in your session' },
               { label: 'Total size', value: formatBytes(totalSize), sub: 'across all files' },

@@ -34,10 +34,10 @@ export default function TopBar({ variant = 'landing' }: TopBarProps) {
 
       {variant === 'landing' ? (
         <div className="hidden flex-1 items-center gap-1 md:flex">
-          <a href="#tools" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">Tools</a>
-          <a href="#editor" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">Editor</a>
-          <a href="#how" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">How it works</a>
-          <a href="#pricing" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">Pricing</a>
+          <a href="/#tools" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">Tools</a>
+          <a href="/#editor" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">Editor</a>
+          <a href="/#how" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">How it works</a>
+          <a href="/#pricing" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05] hover:text-[#1A1A18]">Pricing</a>
         </div>
       ) : (
         <div className="hidden flex-1 items-center gap-1 md:flex">

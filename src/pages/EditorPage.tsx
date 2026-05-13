@@ -94,14 +94,14 @@ const LEFT_TOOLS: ToolDef[] = [
 ]
 
 const OPERATIONS = [
-  { id: 'compress', icon: <Archive size={13} />, label: 'Compress', route: '/tools/compress' },
-  { id: 'merge', icon: <Layers size={13} />, label: 'Merge', route: '/tools/merge' },
-  { id: 'split', icon: <Scissors size={13} />, label: 'Split', route: '/tools/split' },
-  { id: 'convert', icon: <RefreshCw size={13} />, label: 'Convert', route: '/tools/convert' },
-  { id: 'ocr', icon: <ScanText size={13} />, label: 'OCR', route: '/tools/ocr', ai: true },
-  { id: 'protect', icon: <Lock size={13} />, label: 'Protect', route: '/tools/protect' },
-  { id: 'rotate', icon: <RotateCw size={13} />, label: 'Rotate', route: '/tools/rotate' },
-  {id:'watermark', icon:<Droplets size={13}/>, label:'Watermark', route:'/tools/watermark'},
+  { id: 'compress', icon: <Archive size={13} />, label: 'Compress', route: '/compress-pdf' },
+  { id: 'merge', icon: <Layers size={13} />, label: 'Merge', route: '/merge-pdf' },
+  { id: 'split', icon: <Scissors size={13} />, label: 'Split', route: '/split-pdf' },
+  { id: 'convert', icon: <RefreshCw size={13} />, label: 'Convert', route: '/convert-pdf' },
+  { id: 'ocr', icon: <ScanText size={13} />, label: 'OCR', route: '/ocr-pdf', ai: true },
+  { id: 'protect', icon: <Lock size={13} />, label: 'Protect', route: '/protect-pdf' },
+  { id: 'rotate', icon: <RotateCw size={13} />, label: 'Rotate', route: '/rotate-pdf' },
+  {id:'watermark', icon:<Droplets size={13}/>, label:'Watermark', route:'/watermark-pdf'},
 ]
 
 const HL_COLORS = [

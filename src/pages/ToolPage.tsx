@@ -541,42 +541,307 @@ export default function ToolPage() {
             )}
           </div>
         )}
-      <div className="mb-6 text-sm text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed">
-        {tool === 'merge' && (
-          <p>
-            Merge PDF files online for free with PDFEditorly.
-            Combine multiple PDF documents into one secure file directly in your browser.
-            No installation or signup required.
-          </p>
+        <div className="mb-8 text-sm text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed space-y-6">
+
+          {tool === 'merge' && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                  Merge PDF files online
+                </h2>
+
+                <p>
+                  Merge multiple PDF files into one document directly in your browser with PDFEditorly.
+                  Combine invoices, reports, contracts or scanned pages into a single PDF in seconds.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                  How to merge PDF files
+                </h3>
+
+                <ol className="list-decimal pl-5 space-y-1">
+                  <li>Upload two or more PDF files.</li>
+                  <li>Arrange them in the order you want.</li>
+                  <li>Click Merge PDFs.</li>
+                  <li>Download the combined PDF instantly.</li>
+                </ol>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                  Is it secure?
+                </h3>
+
+                <p>
+                  Yes. PDF merging happens directly in your browser whenever possible,
+                  meaning your files are not permanently stored on a server.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {tool === 'compress' && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                  Compress PDF online for free
+                </h2>
+
+                <p>
+                  Reduce PDF file size online while preserving document quality.
+                  PDFEditorly helps you compress PDFs for email, sharing and storage.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                  How to compress PDF files
+                </h3>
+
+                <ol className="list-decimal pl-5 space-y-1">
+                  <li>Upload your PDF file.</li>
+                  <li>Select compression quality.</li>
+                  <li>Click Compress PDF.</li>
+                  <li>Download the smaller file.</li>
+                </ol>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                  Why compress PDFs?
+                </h3>
+
+                <p>
+                  Smaller PDF files upload faster, are easier to share
+                  and take less storage space.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {tool === 'split' && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                  Split PDF files online
+                </h2>
+
+                <p>
+                  Extract pages or page ranges from any PDF file quickly and securely.
+                  Create smaller PDFs from large documents in seconds.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                  How to split PDF files
+                </h3>
+
+                <ol className="list-decimal pl-5 space-y-1">
+                  <li>Upload your PDF.</li>
+                  <li>Select the page range to extract.</li>
+                  <li>Click Split PDF.</li>
+                  <li>Download the new file.</li>
+                </ol>
+              </div>
+            </div>
+          )}
+
+          {tool === 'watermark' && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                  Add watermark to PDF online
+                </h2>
+
+                <p>
+                  Add custom text watermarks to PDF documents online for free.
+                  Protect your documents with labels such as CONFIDENTIAL, DRAFT or COPY.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                  Why use watermarks?
+                </h3>
+
+                <p>
+                  Watermarks help prevent unauthorized sharing and clearly mark document ownership.
+                </p>
+              </div>
+            </div>
+          )}
+          {tool === 'numbers' && (
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                Add page numbers to PDF online
+              </h2>
+
+              <p>
+                Add page numbers to your PDF documents online for free.
+                Number pages automatically and choose where the numbers appear on the page.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                How to add page numbers to a PDF
+              </h3>
+
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Upload your PDF file.</li>
+                <li>Choose the starting page number.</li>
+                <li>Select the number position.</li>
+                <li>Download your numbered PDF.</li>
+              </ol>
+            </div>
+          </div>
         )}
 
-        {tool === 'compress' && (
-          <p>
-            Compress PDF files online for free.
-            Reduce PDF file size quickly while preserving document quality.
-          </p>
+        {tool === 'protect' && (
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                Password protect PDF online
+              </h2>
+
+              <p>
+                Protect your PDF files with a password and prevent unauthorized access.
+                PDFEditorly lets you encrypt PDF documents online quickly and securely.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                How to protect a PDF
+              </h3>
+
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Upload your PDF document.</li>
+                <li>Enter a secure password.</li>
+                <li>Click Protect PDF.</li>
+                <li>Download the password-protected file.</li>
+              </ol>
+            </div>
+          </div>
         )}
 
-        {tool === 'edit' && (
-          <p>
-            Edit PDF documents online for free with PDFEditorly.
-            Add text, annotations, signatures and shapes directly in your browser.
-          </p>
-        )}
+        {tool === 'ocr' && (
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                OCR PDF online
+              </h2>
 
-        {tool === 'split' && (
-          <p>
-            Split PDF files online and extract specific pages or page ranges instantly.
-          </p>
+              <p>
+                Extract text from scanned PDFs using online OCR.
+                Convert scanned documents, images and printed pages into selectable text.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                How PDF OCR works
+              </h3>
+
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Upload a scanned PDF file.</li>
+                <li>Run OCR text extraction.</li>
+                <li>Copy the extracted text.</li>
+                <li>Use it in documents, notes or search.</li>
+              </ol>
+            </div>
+          </div>
         )}
 
         {tool === 'convert' && (
-          <p>
-            Convert PDF files to JPG, PNG or DOCX online for free.
-            You can also convert images into PDF documents.
-          </p>
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                Convert PDF online
+              </h2>
+
+              <p>
+                Convert PDF files to JPG, PNG or DOCX online.
+                You can also convert JPG and PNG images into PDF documents directly in your browser.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                Supported conversions
+              </h3>
+
+              <ul className="list-disc pl-5 space-y-1">
+                <li>PDF to JPG</li>
+                <li>PDF to PNG</li>
+                <li>PDF to DOCX</li>
+                <li>JPG or PNG to PDF</li>
+              </ul>
+            </div>
+          </div>
         )}
-      </div>
+
+        {tool === 'sign' && (
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                Sign PDF online
+              </h2>
+
+              <p>
+                Sign PDF documents online by adding your signature directly to the file.
+                Use PDFEditorly to place and resize signatures in your browser.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                How to sign a PDF
+              </h3>
+
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Upload your PDF document.</li>
+                <li>Open the PDF editor.</li>
+                <li>Add your signature.</li>
+                <li>Save or download the signed PDF.</li>
+              </ol>
+            </div>
+          </div>
+        )}
+
+          {tool === 'delete' && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-lg font-semibold text-[#1A1A18] dark:text-white mb-2">
+                  Delete PDF pages online
+                </h2>
+
+                <p>
+                  Remove unwanted pages from PDF documents directly in your browser.
+                  Quickly clean up scanned documents, reports or presentations.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#1A1A18] dark:text-white mb-1">
+                  How to delete pages from a PDF
+                </h3>
+
+                <ol className="list-decimal pl-5 space-y-1">
+                  <li>Upload your PDF file.</li>
+                  <li>Enter the pages you want to remove.</li>
+                  <li>Click Delete Pages.</li>
+                  <li>Download the updated PDF.</li>
+                </ol>
+              </div>
+            </div>
+          )}
+
+        </div>
 
         {loadedFiles.length > 0 && !done && (
           <motion.div

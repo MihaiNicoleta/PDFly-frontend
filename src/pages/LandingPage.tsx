@@ -79,7 +79,7 @@ export default function LandingPage() {
 
         <motion.div {...fadeUp(0)} className="flex items-center gap-2 bg-primary-light text-primary-dark px-4 py-1.5 rounded-full text-xs font-semibold border border-primary-mid mb-7">
           <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
-          100% free — no sign-up required for most tools
+          100% free — no sign-up required
         </motion.div>
 
         <motion.h1 {...fadeUp(0.1)}  className=" font-display text-5xl md:text-7xl font-semibold tracking-[-2.5px] max-w-4xl leading-[0.92] text-[#111111] dark:text-white">

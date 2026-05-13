@@ -38,7 +38,28 @@ export default function BlogPage() {
                 category: 'Watermarking',
                 slug: 'how-to-add-watermarks-to-pdf-files',
             },
-            ]
+            {
+                title: 'How to Merge PDF Files',
+                desc: 'Merge your pdf documents.',
+                icon: <Droplets size={18} />,
+                category: 'Merge',
+                slug: 'how-to-merge-pdf-files',
+            },
+            {
+              title: 'How to Split PDF Files',
+              desc: 'Split your pdf documents.',
+              icon: <Droplets size={18} />,
+              category: 'Split',
+              slug: 'how-to-split-pdf-pages'
+            },
+            {
+             title: 'How to Password Protect PDF Files',
+              desc: 'Protect with password your pdf documents.',
+              icon: <Droplets size={18} />,
+              category: 'Protect',
+              slug: 'how-to-password-protect-a-pdf'
+            },
+        ]
 
   return (
     <>

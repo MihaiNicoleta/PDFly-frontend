@@ -208,6 +208,156 @@ const ARTICLES = {
       </>
     ),
   },
+     'how-to-merge-pdf-files': {
+        title: 'How to Merge PDF Files',
+        subtitle: 'Combine multiple PDF documents into one file online.',
+        content: (
+            <>
+            <h2>Why merge PDF files?</h2>
+
+            <p>
+                Merging PDFs helps organize multiple documents into one file.
+                It is useful for invoices, contracts, scanned pages, reports and presentations.
+            </p>
+
+            <h2>How to merge PDFs online</h2>
+
+            <ol>
+                <li>Open the Merge PDF tool.</li>
+                <li>Upload two or more PDF files.</li>
+                <li>Arrange them in the correct order.</li>
+                <li>Click Merge PDFs.</li>
+                <li>Download the combined file.</li>
+            </ol>
+
+            <h2>Can I reorder PDF pages?</h2>
+
+            <p>
+                Yes. PDFEditorly allows you to upload and merge PDFs in your preferred order.
+            </p>
+
+            <h2>Is merging PDFs secure?</h2>
+
+            <p>
+                PDFEditorly is designed with privacy in mind. Files are processed securely
+                and are not intentionally stored permanently.
+            </p>
+
+            <div className="mt-10 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+                <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+                Try the Merge PDF tool
+                </h3>
+
+                <p className="text-[#42695D] dark:text-white/65 mb-4">
+                Combine multiple PDF files online directly in your browser.
+                </p>
+
+                <a
+                href="/tools/merge"
+                className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+                >
+                Open Merge PDF Tool
+                </a>
+            </div>
+            </>
+        ),
+     },
+     'how-to-split-pdf-pages': {
+        title: 'How to Split PDF Pages',
+        subtitle: 'Split pages from PDF documents online.',
+        content: (
+            <>
+            <h2>What does splitting a PDF mean?</h2>
+
+            <p>
+                Splitting a PDF means extracting selected pages or ranges into a separate document.
+                This is useful for removing unnecessary pages or sharing only part of a document.
+            </p>
+
+            <h2>How to split a PDF online</h2>
+
+            <ol>
+                <li>Upload your PDF document.</li>
+                <li>Select the page range to extract.</li>
+                <li>Click Split PDF.</li>
+                <li>Download the extracted pages.</li>
+            </ol>
+
+            <h2>Common uses</h2>
+
+            <ul>
+                <li>Extract invoice pages</li>
+                <li>Separate scanned documents</li>
+                <li>Share only part of a report</li>
+                <li>Reduce document size</li>
+            </ul>
+
+            <div className="mt-10 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+                <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+                Try the Split PDF tool
+                </h3>
+
+                <p className="text-[#42695D] dark:text-white/65 mb-4">
+                Extract pages from PDF files online in seconds.
+                </p>
+
+                <a
+                href="/tools/split"
+                className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+                >
+                Open Split PDF Tool
+                </a>
+            </div>
+            </>
+        ),
+        },
+    'how-to-password-protect-a-pdf': {
+            title: 'How to Password Protect a PDF',
+            subtitle: 'Encrypt PDF files online with a password.',
+            content: (
+                <>
+                <h2>Why protect a PDF?</h2>
+
+                <p>
+                    Password protection prevents unauthorized access to PDF documents.
+                    It is commonly used for invoices, contracts, legal documents and reports.
+                </p>
+
+                <h2>How to password protect a PDF</h2>
+
+                <ol>
+                    <li>Upload your PDF file.</li>
+                    <li>Enter a strong password.</li>
+                    <li>Click Protect PDF.</li>
+                    <li>Download the encrypted file.</li>
+                </ol>
+
+                <h2>Choose a strong password</h2>
+
+                <p>
+                    Use a combination of uppercase letters, lowercase letters,
+                    numbers and symbols for better protection.
+                </p>
+
+                <div className="mt-10 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+                    <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+                    Try the Protect PDF tool
+                    </h3>
+
+                    <p className="text-[#42695D] dark:text-white/65 mb-4">
+                    Encrypt PDF documents online with password protection.
+                    </p>
+
+                    <a
+                    href="/tools/protect"
+                    className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+                    >
+                    Open Protect PDF Tool
+                    </a>
+                </div>
+                </>
+            ),
+        },
 }
 
 export default function BlogArticlePage() {

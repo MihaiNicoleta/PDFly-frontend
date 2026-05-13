@@ -1,31 +1,117 @@
+import { Helmet } from 'react-helmet-async'
 import StaticPageLayout from './StaticPageLayout'
+import {
+  FileText,
+  ScanText,
+  Droplets,
+  FileArchive,
+  ArrowRight
+} from 'lucide-react'
 
 export default function BlogPage() {
   const posts = [
-    'How to Compress PDF Files Online',
-    'How OCR Works for Scanned PDFs',
-    'PDF vs DOCX: What Is the Difference?',
-    'How to Add Watermarks to PDF Files',
+    {
+      title: 'How to Compress PDF Files Online',
+      desc: 'Learn how to reduce PDF file size while preserving document quality.',
+      icon: <FileArchive size={18} />,
+      category: 'Compression',
+    },
+
+    {
+      title: 'How OCR Works for Scanned PDFs',
+      desc: 'Understand how OCR extracts text from scanned PDF documents.',
+      icon: <ScanText size={18} />,
+      category: 'OCR',
+    },
+
+    {
+      title: 'PDF vs DOCX: What Is the Difference?',
+      desc: 'Compare PDF and DOCX formats and understand when to use each one.',
+      icon: <FileText size={18} />,
+      category: 'Guides',
+    },
+
+    {
+      title: 'How to Add Watermarks to PDF Files',
+      desc: 'Protect your documents with text watermarks and branding.',
+      icon: <Droplets size={18} />,
+      category: 'Watermarking',
+    },
   ]
 
   return (
-    <StaticPageLayout
-      title="Blog"
-      subtitle="Guides and updates about PDF workflows."
-    >
-      <div className="grid gap-3">
-        {posts.map(post => (
-          <div
-            key={post}
-            className="bg-white border border-black/10 rounded-2xl p-5"
-          >
-            <h2 className="font-semibold mb-1">{post}</h2>
-            <p className="text-sm text-[#6B6B67]">
-              Coming soon.
+    <>
+      <Helmet>
+        <title>PDFEditorly Blog | PDF Guides & Tutorials</title>
+
+        <meta
+          name="description"
+          content="Read PDFEditorly guides, tutorials and tips about PDF editing, compression, OCR, conversion and document workflows."
+        />
+
+        <link
+          rel="canonical"
+          href="https://www.pdfeditorly.com/blog"
+        />
+      </Helmet>
+
+      <StaticPageLayout
+        title="Blog"
+        subtitle="Guides, tutorials and updates about PDF workflows."
+      >
+        <div className="grid gap-4">
+
+          {posts.map(post => (
+            <article
+              key={post.title}
+              className="group bg-white dark:bg-[#1A1A18] border border-black/10 dark:border-white/10 rounded-3xl p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 cursor-pointer"
+            >
+              <div className="flex items-start justify-between gap-4">
+
+                <div className="flex gap-4">
+
+                  <div className="w-11 h-11 bg-primary-light text-primary rounded-2xl flex items-center justify-center flex-shrink-0">
+                    {post.icon}
+                  </div>
+
+                  <div>
+                    <span className="inline-block text-[10px] font-semibold uppercase tracking-widest bg-primary-light text-primary-dark px-2 py-1 rounded-full mb-3">
+                      {post.category}
+                    </span>
+
+                    <h2 className="font-display text-2xl font-bold tracking-[-1px] mb-2 group-hover:text-primary transition-colors">
+                      {post.title}
+                    </h2>
+
+                    <p className="text-sm text-[#6B6B67] dark:text-white/55 leading-relaxed max-w-2xl">
+                      {post.desc}
+                    </p>
+
+                    <div className="flex items-center gap-2 mt-4 text-primary text-sm font-medium">
+                      Read article
+                      <ArrowRight size={15} />
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </article>
+          ))}
+
+          <section className="bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-8 mt-2">
+            <h2 className="font-display text-3xl font-bold tracking-[-1px] mb-3">
+              More PDF tutorials coming soon
+            </h2>
+
+            <p className="text-[#42695D] dark:text-white/65 leading-relaxed">
+              We are continuously publishing new guides about PDF editing,
+              compression, OCR, conversion, document privacy and productivity workflows.
             </p>
-          </div>
-        ))}
-      </div>
-    </StaticPageLayout>
+          </section>
+
+        </div>
+      </StaticPageLayout>
+    </>
   )
 }

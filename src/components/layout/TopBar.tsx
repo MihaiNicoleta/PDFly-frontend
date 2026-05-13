@@ -56,8 +56,19 @@ export default function TopBar({ variant = 'landing' }: TopBarProps) {
             <LayoutDashboard size={14} /> Home
           </button>
         )}
-        <button onClick={() => navigate('/dashboard')} className="btn-primary flex items-center gap-1.5">
-          <Upload size={14} /> Get started free
+        <button
+          onClick={() => navigate('/dashboard')}
+          className="btn-primary flex items-center gap-1.5 px-3 md:px-4"
+        >
+          <Upload size={14} />
+
+          <span className="hidden sm:inline">
+            Get started free
+          </span>
+
+          <span className="sm:hidden">
+            Start
+          </span>
         </button>
       </div>
     </nav>

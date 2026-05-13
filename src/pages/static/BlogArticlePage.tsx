@@ -2,34 +2,66 @@ import StaticPageLayout from './StaticPageLayout'
 import { useParams, Navigate } from 'react-router-dom'
 
 const ARTICLES = {
-  'how-to-compress-pdf-files-online': {
+    'how-to-compress-pdf-files-online': {
     title: 'How to Compress PDF Files Online',
-    subtitle: 'Learn how to reduce PDF file size while keeping quality.',
+    subtitle: 'A practical guide to reducing PDF file size without losing too much quality.',
     content: (
-      <>
+        <>
         <h2>Why compress a PDF?</h2>
         <p>
-          Compressing a PDF makes the file smaller and easier to send by email,
-          upload to forms or share online. Large PDFs can be difficult to handle,
-          especially when they include images or scanned pages.
+            PDF files can become large when they contain high-resolution images,
+            scanned pages, embedded fonts or complex graphics. Compressing a PDF
+            helps make the file easier to upload, email, store and share.
         </p>
 
-        <h2>How to compress a PDF with PDFEditorly</h2>
+        <h2>How to compress a PDF online</h2>
         <ol>
-          <li>Open the Compress PDF tool.</li>
-          <li>Upload your PDF file.</li>
-          <li>Choose the compression quality.</li>
-          <li>Download the compressed PDF.</li>
+            <li>Open the Compress PDF tool.</li>
+            <li>Upload the PDF file you want to reduce.</li>
+            <li>Choose the compression level.</li>
+            <li>Download the compressed PDF file.</li>
         </ol>
 
-        <h2>Is it secure?</h2>
+        <h2>When should you compress a PDF?</h2>
         <p>
-          PDFEditorly processes files securely and does not intentionally store
-          uploaded documents permanently.
+            PDF compression is useful when a file is too large for email attachments,
+            online forms, cloud uploads or messaging apps. It is especially helpful
+            for scanned documents, invoices, reports and presentations.
         </p>
-      </>
+
+        <h2>Will compression reduce quality?</h2>
+        <p>
+            Compression may slightly reduce image quality depending on the selected
+            level. For most documents, a balanced compression level keeps the file
+            readable while making it much smaller.
+        </p>
+
+        <h2>Privacy and security</h2>
+        <p>
+            PDFEditorly is designed to keep PDF workflows simple and secure. Some
+            operations happen directly in your browser, while backend operations are
+            processed temporarily and are not intentionally stored permanently.
+        </p>
+
+        <h2>FAQ</h2>
+
+        <h3>Can I compress PDFs for free?</h3>
+        <p>Yes, PDFEditorly lets you compress PDF files online for free.</p>
+
+        <h3>Can I compress scanned PDFs?</h3>
+        <p>
+            Yes. Scanned PDFs are often large, so compression can be especially useful
+            for reducing their file size.
+        </p>
+
+        <h3>Does compression change the text?</h3>
+        <p>
+            Usually no. Compression mainly reduces image size and optimizes internal
+            PDF data.
+        </p>
+        </>
     ),
-  },
+    },
 
   'how-ocr-works-for-scanned-pdfs': {
     title: 'How OCR Works for Scanned PDFs',
@@ -124,7 +156,80 @@ export default function BlogArticlePage() {
 
   return (
     <StaticPageLayout title={article.title} subtitle={article.subtitle}>
-      {article.content}
+  <article className="max-w-3xl">
+
+    {/* Hero card */}
+    <div className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-3xl p-8 mb-8">
+      <p className="text-sm text-[#6B6B67] dark:text-[#A8A89F] leading-relaxed">
+        {article.subtitle}
+      </p>
+    </div>
+
+        {/* Main content */}
+        <div className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-3xl p-8 md:p-10">
+            <div
+            className="
+                space-y-7
+                text-[15px]
+                leading-8
+                text-[#4B4B46]
+                dark:text-[#D7D7D2]
+
+                [&_h2]:font-display
+                [&_h2]:text-3xl
+                [&_h2]:font-bold
+                [&_h2]:tracking-[-1px]
+                [&_h2]:text-[#1A1A18]
+                dark:[&_h2]:text-white
+                [&_h2]:mt-12
+                [&_h2]:mb-3
+
+                [&_h3]:font-display
+                [&_h3]:text-xl
+                [&_h3]:font-semibold
+                [&_h3]:text-[#1A1A18]
+                dark:[&_h3]:text-white
+                [&_h3]:mt-8
+                [&_h3]:mb-2
+
+                [&_p]:text-[#4B4B46]
+                dark:[&_p]:text-[#C9C9C2]
+
+                [&_ol]:list-decimal
+                [&_ol]:pl-6
+                [&_ol]:space-y-2
+
+                [&_ul]:list-disc
+                [&_ul]:pl-6
+                [&_ul]:space-y-2
+
+                [&_li]:pl-1
+                [&_li]:text-[#4B4B46]
+                dark:[&_li]:text-[#C9C9C2]
+            "
+            >
+            {article.content}
+            </div>
+        </div>
+        {/* Bottom CTA */}
+        <div className="mt-12 bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-6">
+        <h3 className="font-display text-2xl font-bold tracking-[-1px] mb-2">
+            Try PDFEditorly tools online
+        </h3>
+
+        <p className="text-[#42695D] dark:text-white/65 mb-4">
+            Edit, compress, split, convert and protect PDF files directly in your browser.
+        </p>
+
+        <a
+            href="/dashboard"
+            className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
+        >
+            Open PDF tools
+        </a>
+        </div>
+
+    </article>
     </StaticPageLayout>
   )
 }

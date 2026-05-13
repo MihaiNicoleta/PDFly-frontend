@@ -13,7 +13,7 @@ function Logo() {
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
         <FileText size={17} />
       </span>
-      PDFly
+      PDFEditorly
     </Link>
   )
 }

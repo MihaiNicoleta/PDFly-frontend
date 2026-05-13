@@ -270,7 +270,7 @@ export default function LandingPage() {
 
       <section className="py-24 px-6 bg-white dark:bg-[#171714]">
         <div className="max-w-5xl mx-auto">
-          <p className="section-label">Why PDFly</p>
+          <p className="section-label">Why PDFEditorly</p>
           <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mb-12">Built differently.</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -299,7 +299,7 @@ export default function LandingPage() {
           <div className="text-center mb-12">
             <h2 className="font-display text-4xl font-bold tracking-[-1.5px] mx-auto">Free to use.</h2>
             <p className="text-[#6B6B67] dark:text-[#A8A89F] mt-3 max-w-sm mx-auto text-center">
-              PDFly is free for everyone. No sign-up required. Remove ads option in progress.
+              PDFEditorly is free for everyone. No sign-up required. Remove ads option in progress.
             </p>
           </div>
 
@@ -370,7 +370,7 @@ export default function LandingPage() {
                   <path d="M5 6h6M5 8.5h5M5 11h4" stroke="#1D9E75" strokeWidth="1.4" strokeLinecap="round" />
                 </svg>
               </div>
-              PDFly
+              PDFEditorly
             </div>
             <p className="text-[12px] leading-relaxed max-w-[180px]">
               Every PDF operation, in one beautifully simple place.
@@ -431,7 +431,7 @@ export default function LandingPage() {
         </div>
 
         <div className="max-w-5xl mx-auto mt-10 pt-5 border-t border-white/10 flex justify-between text-[11px]">
-          <span>© 2026 PDFEditorly. All rights reserved. By using PDFly, you agree to our Terms and Privacy Policy.</span>
+          <span>© 2026 PDFEditorly. All rights reserved. By using PDFEditorly, you agree to our Terms and Privacy Policy.</span>
         </div>
       </footer>
     </div>

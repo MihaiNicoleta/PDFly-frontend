@@ -44,9 +44,9 @@ export default function TopBar({ variant = 'landing' }: TopBarProps) {
           <NavLink to="/dashboard" className={({ isActive }) => `rounded-lg px-3 py-1.5 text-sm ${isActive ? 'bg-primary-light text-primary-dark font-medium' : 'text-[#6B6B67] hover:bg-black/[0.05]'}`}>
             Dashboard
           </NavLink>
-          <NavLink to="/tools/merge" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05]">Merge</NavLink>
-          <NavLink to="/tools/split" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05]">Split</NavLink>
-          <NavLink to="/tools/compress" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05]">Compress</NavLink>
+          <NavLink to="/merge-pdf" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05]">Merge</NavLink>
+          <NavLink to="/split-pdf" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05]">Split</NavLink>
+          <NavLink to="/compress-pdf" className="rounded-lg px-3 py-1.5 text-sm text-[#6B6B67] hover:bg-black/[0.05]">Compress</NavLink>
         </div>
       )}
 

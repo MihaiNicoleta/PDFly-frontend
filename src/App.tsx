@@ -46,7 +46,22 @@ export default function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/editor/:fileId" element={<EditorPage />} />
-        <Route path="/tools/:tool" element={<ToolPage />} />
+
+        <Route path="/merge-pdf" element={<ToolPage toolOverride="merge" />} />
+        <Route path="/split-pdf" element={<ToolPage toolOverride="split" />} />
+        <Route path="/compress-pdf" element={<ToolPage toolOverride="compress" />} />
+        <Route path="/convert-pdf" element={<ToolPage toolOverride="convert" />} />
+        <Route path="/ocr-pdf" element={<ToolPage toolOverride="ocr" />} />
+        <Route path="/protect-pdf" element={<ToolPage toolOverride="protect" />} />
+        <Route path="/sign-pdf" element={<ToolPage toolOverride="sign" />} />
+        <Route path="/watermark-pdf" element={<ToolPage toolOverride="watermark" />} />
+        <Route path="/delete-pages-pdf" element={<ToolPage toolOverride="delete" />} />
+        <Route path="/page-numbers-pdf" element={<ToolPage toolOverride="numbers" />} />
+        <Route path="/edit-pdf" element={<ToolPage toolOverride="edit" />} />
+
+
+
+
         <Route path="*" element={<Navigate to="/" replace />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/blog" element={<BlogPage />} />

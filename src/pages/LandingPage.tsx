@@ -15,17 +15,17 @@ const fadeUp = (delay = 0) => ({
 })
 
 const TOOLS = [
-  { icon: <FileText size={22} className="text-primary" />, title: 'PDF Editor', desc: 'Add text, shapes, annotations and signatures directly onto any PDF page.', tag: 'Core', tagStyle: 'badge-green', route: '/tools/edit' },
-  { icon: <Layers size={22} className="text-primary" />, title: 'Merge PDFs', desc: 'Combine multiple PDF files into one — reorder pages with drag & drop.', tag: 'Popular', tagStyle: 'badge-green', route: '/tools/merge' },
-  { icon: <Scissors size={22} className="text-primary" />, title: 'Split PDF', desc: 'Extract specific pages or ranges and download them as separate files.', tag: 'Core', tagStyle: 'badge-green', route: '/tools/split' },
-  { icon: <Archive size={22} className="text-primary" />, title: 'Compress PDF', desc: 'Reduce file size up to 90% while preserving quality for easy sharing.', tag: 'Popular', tagStyle: 'badge-green', route: '/tools/compress' },
-  { icon: <RefreshCw size={22} className="text-primary" />, title: 'Convert PDF', desc: 'Convert to and from Word, Excel, PowerPoint, JPG, PNG and more.', tag: 'Core', tagStyle: 'badge-green', route: '/tools/convert' },
-  { icon: <ScanText size={22} className="text-primary" />, title: 'OCR', desc: 'Extract text from scanned PDFs and images using AI-powered recognition.', tag: 'AI-powered', tagStyle: 'badge-blue', route: '/tools/ocr' },
-  { icon: <Lock size={22} className="text-primary" />, title: 'Protect PDF', desc: 'Password-encrypt your documents and set permissions for printing or copying.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/protect' },
-  { icon: <PenTool size={22} className="text-primary" />, title: 'Sign PDF', desc: 'Draw, type or upload your signature and apply it to any document.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/sign' },
-  { icon: <Droplets size={22} className="text-primary"/>, title: 'Add Watermark', desc: 'Add custom text watermark to every PDF page.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/watermark' },
-  { icon: <Hash size={22} className="text-primary"/>, title: 'Add Page Numbers', desc: 'Add page numbers to ypur PDF.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/numbers' },
-  { icon: <FileMinus size={22} className="text-primary"/>, title: 'Delete Pages', desc: 'Remove unwanted pages from your PDF.', tag: 'New', tagStyle: 'badge-amber', route: '/tools/delete' },
+  { icon: <FileText size={22} className="text-primary" />, title: 'PDF Editor', desc: 'Add text, shapes, annotations and signatures directly onto any PDF page.', tag: 'Core', tagStyle: 'badge-green', route: '/edit-pdf' },
+  { icon: <Layers size={22} className="text-primary" />, title: 'Merge PDFs', desc: 'Combine multiple PDF files into one — reorder pages with drag & drop.', tag: 'Popular', tagStyle: 'badge-green', route: '/merge-pdf' },
+  { icon: <Scissors size={22} className="text-primary" />, title: 'Split PDF', desc: 'Extract specific pages or ranges and download them as separate files.', tag: 'Core', tagStyle: 'badge-green', route: '/split-pdf' },
+  { icon: <Archive size={22} className="text-primary" />, title: 'Compress PDF', desc: 'Reduce file size up to 90% while preserving quality for easy sharing.', tag: 'Popular', tagStyle: 'badge-green', route: '/compress-pdf' },
+  { icon: <RefreshCw size={22} className="text-primary" />, title: 'Convert PDF', desc: 'Convert to and from Word, Excel, PowerPoint, JPG, PNG and more.', tag: 'Core', tagStyle: 'badge-green', route: '/convert-pdf' },
+  { icon: <ScanText size={22} className="text-primary" />, title: 'OCR', desc: 'Extract text from scanned PDFs and images using AI-powered recognition.', tag: 'AI-powered', tagStyle: 'badge-blue', route: '/ocr-pdf' },
+  { icon: <Lock size={22} className="text-primary" />, title: 'Protect PDF', desc: 'Password-encrypt your documents and set permissions for printing or copying.', tag: 'New', tagStyle: 'badge-amber', route: '/protect-pdf' },
+  { icon: <PenTool size={22} className="text-primary" />, title: 'Sign PDF', desc: 'Draw, type or upload your signature and apply it to any document.', tag: 'New', tagStyle: 'badge-amber', route: '/sign-pdf' },
+  { icon: <Droplets size={22} className="text-primary"/>, title: 'Add Watermark', desc: 'Add custom text watermark to every PDF page.', tag: 'New', tagStyle: 'badge-amber', route: '/watermark-pdf' },
+  { icon: <Hash size={22} className="text-primary"/>, title: 'Add Page Numbers', desc: 'Add page numbers to ypur PDF.', tag: 'New', tagStyle: 'badge-amber', route: '/page-numbers-pdf' },
+  { icon: <FileMinus size={22} className="text-primary"/>, title: 'Delete Pages', desc: 'Remove unwanted pages from your PDF.', tag: 'New', tagStyle: 'badge-amber', route: '/delete-pages-pdf' },
 
 ]
 

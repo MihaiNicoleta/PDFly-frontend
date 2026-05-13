@@ -142,8 +142,15 @@ function normalizeImageFile(file: File) {
   return file
 }
 
-export default function ToolPage() {
-  const { tool } = useParams<{ tool: string }>()
+export default function ToolPage({
+  toolOverride,
+}: {
+  toolOverride?: string
+}) {
+  
+  const { tool: routeTool } = useParams<{ tool: string }>()
+  const tool = toolOverride || routeTool || 'compress'
+
   const navigate = useNavigate()
   const { files, addToast } = usePdflyStore()
 

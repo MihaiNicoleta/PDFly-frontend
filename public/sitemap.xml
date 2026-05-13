@@ -3,54 +3,67 @@
   <url>
     <loc>https://pdfeditorly.com/</loc>
   </url>
+
    <url>
     <loc>https://pdfeditorly.com/tools</loc>
-  </url>
-     <url>
+   </url>
+   
+   <url>
     <loc>https://pdfeditorly.com/editor</loc>
-  </url>
-    </url>
+   </url>
+
     <url>
     <loc>https://pdfeditorly.com/how</loc>
-  </url>
     </url>
+
    <url>
     <loc>https://pdfeditorly.com/pricing</loc>
-  </url>
+    </url>
+
      <url>
     <loc>https://pdfeditorly.com/dashboard</loc>
-  </url>
+   </url>
 
   <url>
     <loc>https://pdfeditorly.com/edit-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/merge-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/split-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/compress-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/convert-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/ocr-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/protect-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/sign-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/watermark-pdf</loc>
   </url>
+
   <url>
     <loc>https://pdfeditorly.com/page-numbers-pdf</loc>
   </url>
+  
   <url>
     <loc>https://pdfeditorly.com/delete-pages-pdf</loc>
   </url>

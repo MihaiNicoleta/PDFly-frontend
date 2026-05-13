@@ -60,8 +60,6 @@ export default function App() {
         <Route path="/edit-pdf" element={<ToolPage toolOverride="edit" />} />
 
 
-
-
         <Route path="*" element={<Navigate to="/" replace />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/blog" element={<BlogPage />} />

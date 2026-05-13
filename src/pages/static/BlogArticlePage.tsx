@@ -69,7 +69,7 @@ const ARTICLES = {
             </p>
 
             <a
-                href="/tools/compress"
+                href="/compress-pdf"
                 className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
             >
                 Open Compress PDF Tool
@@ -113,7 +113,7 @@ const ARTICLES = {
             </p>
 
             <a
-                href="/tools/ocr"
+                href="/ocr-pdf"
                 className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
             >
                 Open OCR Tool
@@ -155,7 +155,7 @@ const ARTICLES = {
         </p>
 
         <a
-            href="/tools/convert"
+            href="/convert"
             className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
         >
             Open Convert PDF Tool
@@ -199,7 +199,7 @@ const ARTICLES = {
         </p>
 
         <a
-            href="/tools/watermark"
+            href="/watermark-pdf"
             className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
         >
             Open Add Watermark Tool
@@ -253,7 +253,7 @@ const ARTICLES = {
                 </p>
 
                 <a
-                href="/tools/merge"
+                href="/merge-pdf"
                 className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
                 >
                 Open Merge PDF Tool
@@ -302,7 +302,7 @@ const ARTICLES = {
                 </p>
 
                 <a
-                href="/tools/split"
+                href="/split-pdf"
                 className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
                 >
                 Open Split PDF Tool
@@ -349,7 +349,7 @@ const ARTICLES = {
                     </p>
 
                     <a
-                    href="/tools/protect"
+                    href="/protect-pdf"
                     className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
                     >
                     Open Protect PDF Tool

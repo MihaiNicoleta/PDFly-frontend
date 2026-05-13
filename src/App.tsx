@@ -11,6 +11,7 @@ import PrivacyPage from '@/pages/static/PrivacyPage'
 import TermsPage from '@/pages/static/TermsPage'
 import ContactPage from '@/pages/static/ContactPage'
 import ChangelogPage from '@/pages/static/ChangelogPage'
+import BlogArticlePage from '@/pages/static/BlogArticlePage'
 
 function ToastHost() {
   const { toasts, removeToast } = usePdflyStore()
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogArticlePage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/contact" element={<ContactPage />} />

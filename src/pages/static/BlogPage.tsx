@@ -9,35 +9,36 @@ import {
 } from 'lucide-react'
 
 export default function BlogPage() {
-  const posts = [
-    {
-      title: 'How to Compress PDF Files Online',
-      desc: 'Learn how to reduce PDF file size while preserving document quality.',
-      icon: <FileArchive size={18} />,
-      category: 'Compression',
-    },
-
-    {
-      title: 'How OCR Works for Scanned PDFs',
-      desc: 'Understand how OCR extracts text from scanned PDF documents.',
-      icon: <ScanText size={18} />,
-      category: 'OCR',
-    },
-
-    {
-      title: 'PDF vs DOCX: What Is the Difference?',
-      desc: 'Compare PDF and DOCX formats and understand when to use each one.',
-      icon: <FileText size={18} />,
-      category: 'Guides',
-    },
-
-    {
-      title: 'How to Add Watermarks to PDF Files',
-      desc: 'Protect your documents with text watermarks and branding.',
-      icon: <Droplets size={18} />,
-      category: 'Watermarking',
-    },
-  ]
+        const posts = [
+            {
+                title: 'How to Compress PDF Files Online',
+                desc: 'Learn how to reduce PDF file size while preserving document quality.',
+                icon: <FileArchive size={18} />,
+                category: 'Compression',
+                slug: 'how-to-compress-pdf-files-online',
+            },
+            {
+                title: 'How OCR Works for Scanned PDFs',
+                desc: 'Understand how OCR extracts text from scanned PDF documents.',
+                icon: <ScanText size={18} />,
+                category: 'OCR',
+                slug: 'how-ocr-works-for-scanned-pdfs',
+            },
+            {
+                title: 'PDF vs DOCX: What Is the Difference?',
+                desc: 'Compare PDF and DOCX formats and understand when to use each one.',
+                icon: <FileText size={18} />,
+                category: 'Guides',
+                slug: 'pdf-vs-docx-what-is-the-difference',
+            },
+            {
+                title: 'How to Add Watermarks to PDF Files',
+                desc: 'Protect your documents with text watermarks and branding.',
+                icon: <Droplets size={18} />,
+                category: 'Watermarking',
+                slug: 'how-to-add-watermarks-to-pdf-files',
+            },
+            ]
 
   return (
     <>
@@ -62,9 +63,10 @@ export default function BlogPage() {
         <div className="grid gap-4">
 
           {posts.map(post => (
-            <article
-              key={post.title}
-              className="group bg-white dark:bg-[#1A1A18] border border-black/10 dark:border-white/10 rounded-3xl p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 cursor-pointer"
+           <a
+            key={post.title}
+            href={`/blog/${post.slug}`}
+            className="group block bg-white dark:bg-[#1A1A18] border border-black/10 dark:border-white/10 rounded-3xl p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
             >
               <div className="flex items-start justify-between gap-4">
 
@@ -96,7 +98,7 @@ export default function BlogPage() {
                 </div>
 
               </div>
-            </article>
+            </a>
           ))}
 
           <section className="bg-primary-light dark:bg-primary/10 border border-primary-mid dark:border-primary/30 rounded-3xl p-8 mt-2">

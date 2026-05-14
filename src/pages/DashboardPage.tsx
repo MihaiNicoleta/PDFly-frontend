@@ -140,7 +140,7 @@ export default function DashboardPage() {
                 className="bg-white dark:bg-[#171714] border border-black/10 dark:border-white/10 rounded-2xl px-5 py-4"
               >
                 <p className="text-xs text-[#6B6B67] dark:text-[#A8A89F] mb-1">{stat.label}</p>
-                <p className="font-display text-2xl font-bold tracking-tight">{stat.value}</p>
+                <p className="font-display text-2xl font-bold tracking-tight text-[#1A1A18] dark:text-white">{stat.value}</p>
                 <p className="text-[11px] text-[#6B6B67] dark:text-[#A8A89F] mt-0.5">{stat.sub}</p>
               </motion.div>
             ))}

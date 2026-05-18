@@ -1,13 +1,21 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import path from 'path'
+import prerender from 'vite-plugin-prerender'
 
 export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
-  },
-  optimizeDeps: {
-    exclude: ['pdfjs-dist'],
-  },
+  plugins: [
+    react(),
+
+    prerender({
+      routes: [
+        '/',
+        '/about',
+        '/blog',
+        '/blog/how-to-compress-pdf-files-online',
+        '/blog/how-to-merge-pdf-files',
+        '/blog/how-to-split-pdf-pages',
+        '/blog/how-to-password-protect-a-pdf',
+      ],
+    }),
+  ],
 })

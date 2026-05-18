@@ -14,18 +14,71 @@ export default function AboutPage() {
 
   return (
     <div className="bg-bg dark:bg-[#121210] min-h-screen text-[#1A1A18] dark:text-white">
-      <Helmet>
-        <title>About PDFEditorly | Free Online PDF Tools</title>
+    <Helmet>
+      <title>About PDFEditorly | Free Online PDF Tools</title>
 
-        <meta
-          name="description"
-          content="Learn about PDFEditorly, a free online PDF toolkit for editing, merging, compressing, converting and protecting PDF files."
-        />
+      <meta
+        name="description"
+        content="Learn about PDFEditorly, a free online PDF toolkit for editing, merging, compressing, converting and protecting PDF files."
+      />
 
-        <link
-          rel="canonical"
-          href="https://www.pdfeditorly.com/about"
-        />
+      <link rel="canonical" href="https://www.pdfeditorly.com/about" />
+
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "PDFEditorly",
+          url: "https://www.pdfeditorly.com",
+          description:
+            "PDFEditorly is a free online PDF toolkit for editing, merging, splitting, compressing, converting, signing and protecting PDF files.",
+          sameAs: []
+        })}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "PDFEditorly",
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "Web",
+          url: "https://www.pdfeditorly.com",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD"
+          }
+        })}
+      </script>
+    
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "PDFEditorly",
+            url: "https://www.pdfeditorly.com",
+            description:
+              "PDFEditorly is a free online PDF toolkit for editing, merging, splitting, compressing, converting, signing and protecting PDF files."
+          })}
+        </script>
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "PDFEditorly",
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Web",
+            url: "https://www.pdfeditorly.com",
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD"
+            }
+          })}
+        </script>
+
       </Helmet>
 
       <TopBar variant="landing" />

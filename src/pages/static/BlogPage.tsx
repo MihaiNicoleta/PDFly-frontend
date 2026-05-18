@@ -63,18 +63,55 @@ export default function BlogPage() {
 
   return (
     <>
-      <Helmet>
-        <title>PDFEditorly Blog | PDF Guides & Tutorials</title>
+    <Helmet>
+      <title>About PDFEditorly | Free Online PDF Tools</title>
 
-        <meta
-          name="description"
-          content="Read PDFEditorly guides, tutorials and tips about PDF editing, compression, OCR, conversion and document workflows."
-        />
+      <meta
+        name="description"
+        content="Learn about PDFEditorly, a free online PDF toolkit for editing, merging, compressing, converting and protecting PDF files."
+      />
 
-        <link
-          rel="canonical"
-          href="https://www.pdfeditorly.com/blog"
-        />
+      <link rel="canonical" href="https://www.pdfeditorly.com/about" />
+
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "PDFEditorly",
+          url: "https://www.pdfeditorly.com",
+          description:
+            "PDFEditorly is a free online PDF toolkit for editing, merging, splitting, compressing, converting, signing and protecting PDF files.",
+          sameAs: []
+        })}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "PDFEditorly",
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "Web",
+          url: "https://www.pdfeditorly.com",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD"
+          }
+        })}
+      </script>
+    
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            name: "PDFEditorly Blog",
+            url: "https://www.pdfeditorly.com/blog",
+            description:
+              "PDF guides, tutorials and tips about PDF editing, compression, OCR, conversion and document workflows."
+          })}
+        </script>
+
       </Helmet>
 
       <StaticPageLayout

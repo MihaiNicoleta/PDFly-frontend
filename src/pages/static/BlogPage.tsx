@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
 import StaticPageLayout from './StaticPageLayout'
-import TopBar from '@/components/layout/TopBar'
 import {
   FileText,
   ScanText,
@@ -77,7 +76,6 @@ export default function BlogPage() {
           href="https://www.pdfeditorly.com/blog"
         />
       </Helmet>
-      <TopBar variant="landing" />
 
       <StaticPageLayout
         title="Blog"

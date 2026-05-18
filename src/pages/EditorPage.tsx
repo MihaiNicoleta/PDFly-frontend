@@ -5,6 +5,7 @@ import {
 import { useParams, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import * as pdfjsLib from 'pdfjs-dist'
+import { PDFDocument, StandardFonts, rgb, degrees } from 'pdf-lib'
 import {
   Download, ZoomIn, ZoomOut, ChevronLeft, ChevronRight,
   Undo, Redo, Save, Layers, Scissors, Archive,
@@ -253,6 +254,297 @@ export default function EditorPage() {
     setSel(null)
     setEditingId(null)
     addToast('success', `Page ${currentPage} rotated ${direction}.`)
+  }
+
+  function cssColorToPdfColor(color: string) {
+    const normalized = color.trim()
+
+    if (normalized.startsWith('#')) {
+      const hex = normalized.replace('#', '')
+      const fullHex = hex.length === 3
+        ? hex.split('').map(ch => ch + ch).join('')
+        : hex
+
+      const value = Number.parseInt(fullHex, 16)
+
+      if (!Number.isNaN(value)) {
+        return rgb(
+          ((value >> 16) & 255) / 255,
+          ((value >> 8) & 255) / 255,
+          (value & 255) / 255
+        )
+      }
+    }
+
+    const rgba = normalized.match(/rgba?\(([^)]+)\)/i)
+
+    if (rgba) {
+      const [r = 0, g = 0, b = 0] = rgba[1]
+        .split(',')
+        .map(part => Number.parseFloat(part.trim()))
+
+      return rgb(
+        Math.max(0, Math.min(255, r)) / 255,
+        Math.max(0, Math.min(255, g)) / 255,
+        Math.max(0, Math.min(255, b)) / 255
+      )
+    }
+
+    return rgb(0, 0, 0)
+  }
+
+  function cssOpacity(color: string, fallback = 1) {
+    const rgba = color.trim().match(/rgba\(([^)]+)\)/i)
+
+    if (!rgba) {
+      return fallback
+    }
+
+    const parts = rgba[1].split(',').map(part => Number.parseFloat(part.trim()))
+    const alpha = parts[3]
+
+    if (Number.isNaN(alpha)) {
+      return fallback
+    }
+
+    return Math.max(0, Math.min(1, alpha))
+  }
+
+  function dataUrlToBytes(dataUrl: string) {
+    const base64 = dataUrl.split(',')[1] || ''
+    const binary = window.atob(base64)
+    const bytes = new Uint8Array(binary.length)
+
+    for (let i = 0; i < binary.length; i += 1) {
+      bytes[i] = binary.charCodeAt(i)
+    }
+
+    return bytes
+  }
+
+  function downloadPdfBytes(bytes: Uint8Array, name: string) {
+    const blob = new Blob([bytes], { type: 'application/pdf' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+
+    a.href = url
+    a.download = name
+    a.click()
+
+    URL.revokeObjectURL(url)
+  }
+
+  function wrapText(text: string, maxChars: number) {
+    const words = text.split(/\s+/)
+    const lines: string[] = []
+    let current = ''
+
+    for (const word of words) {
+      const next = current ? `${current} ${word}` : word
+
+      if (next.length > maxChars && current) {
+        lines.push(current)
+        current = word
+      } else {
+        current = next
+      }
+    }
+
+    if (current) {
+      lines.push(current)
+    }
+
+    return lines.length ? lines : ['']
+  }
+
+  async function handleDownloadEditedPdf() {
+    if (!file?.url) {
+      addToast('error', 'Missing PDF file.')
+      return
+    }
+
+    try {
+      const originalBytes = await fetch(file.url).then(response => response.arrayBuffer())
+      const outputDoc = await PDFDocument.load(originalBytes)
+      const normalFont = await outputDoc.embedFont(StandardFonts.Helvetica)
+      const boldFont = await outputDoc.embedFont(StandardFonts.HelveticaBold)
+      const italicFont = await outputDoc.embedFont(StandardFonts.HelveticaOblique)
+
+      for (const ann of anns) {
+        const page = outputDoc.getPage(ann.page - 1)
+
+        if (!page) {
+          continue
+        }
+
+        const { width: pageWidth, height: pageHeight } = page.getSize()
+        const scaleX = pageWidth / pdfSize.w
+        const scaleY = pageHeight / pdfSize.h
+
+        const x = ann.x * scaleX
+        const y = pageHeight - ((ann.y + ann.h) * scaleY)
+        const w = ann.w * scaleX
+        const h = ann.h * scaleY
+
+        if (ann.kind === 'highlight') {
+          page.drawRectangle({
+            x,
+            y,
+            width: w,
+            height: h,
+            color: cssColorToPdfColor(ann.color),
+            opacity: cssOpacity(ann.color, 0.45),
+            borderOpacity: 0,
+          })
+        }
+
+        if (ann.kind === 'text') {
+          const font = ann.bold ? boldFont : ann.italic ? italicFont : normalFont
+          const fontSize = ann.fontSize * scaleY
+          const lines = ann.content.split(/\r?\n/).flatMap(line =>
+            wrapText(line, Math.max(8, Math.floor(ann.w / Math.max(ann.fontSize * 0.55, 1))))
+          )
+
+          lines.forEach((line, index) => {
+            page.drawText(line, {
+              x: x + 2,
+              y: y + h - fontSize - 2 - index * fontSize * 1.25,
+              size: fontSize,
+              font,
+              color: cssColorToPdfColor(ann.color),
+            })
+          })
+        }
+
+        if (ann.kind === 'note') {
+          page.drawRectangle({
+            x,
+            y,
+            width: w,
+            height: h,
+            color: rgb(0.98, 0.93, 0.75),
+            borderColor: rgb(0.98, 0.78, 0.45),
+            borderWidth: 1,
+          })
+
+          page.drawText('Note', {
+            x: x + 6,
+            y: y + h - 16,
+            size: 10 * scaleY,
+            font: boldFont,
+            color: rgb(0.48, 0.33, 0),
+          })
+
+          wrapText(ann.content, Math.max(10, Math.floor(ann.w / 6))).forEach((line, index) => {
+            page.drawText(line, {
+              x: x + 6,
+              y: y + h - 32 - index * 13,
+              size: 10 * scaleY,
+              font: normalFont,
+              color: rgb(0.48, 0.33, 0),
+            })
+          })
+        }
+
+        if (ann.kind === 'shape') {
+          const strokeColor = cssColorToPdfColor(ann.strokeColor)
+          const borderWidth = ann.strokeWidth * ((scaleX + scaleY) / 2)
+
+          if (ann.shape === 'rect') {
+            page.drawRectangle({
+              x,
+              y,
+              width: w,
+              height: h,
+              borderColor: strokeColor,
+              borderWidth,
+              color: ann.fillColor === 'transparent' ? undefined : cssColorToPdfColor(ann.fillColor),
+            })
+          }
+
+          if (ann.shape === 'ellipse') {
+            page.drawEllipse({
+              x: x + w / 2,
+              y: y + h / 2,
+              xScale: w / 2,
+              yScale: h / 2,
+              borderColor: strokeColor,
+              borderWidth,
+              color: ann.fillColor === 'transparent' ? undefined : cssColorToPdfColor(ann.fillColor),
+            })
+          }
+
+          if (ann.shape === 'line' || ann.shape === 'arrow') {
+            const start = { x, y: y + h }
+            const end = { x: x + w, y }
+
+            page.drawLine({
+              start,
+              end,
+              thickness: borderWidth,
+              color: strokeColor,
+            })
+
+            if (ann.shape === 'arrow') {
+              const angle = Math.atan2(end.y - start.y, end.x - start.x)
+              const arrowLength = 14 * ((scaleX + scaleY) / 2)
+              const left = {
+                x: end.x - arrowLength * Math.cos(angle - 0.5),
+                y: end.y - arrowLength * Math.sin(angle - 0.5),
+              }
+              const right = {
+                x: end.x - arrowLength * Math.cos(angle + 0.5),
+                y: end.y - arrowLength * Math.sin(angle + 0.5),
+              }
+
+              page.drawLine({ start: end, end: left, thickness: borderWidth, color: strokeColor })
+              page.drawLine({ start: end, end: right, thickness: borderWidth, color: strokeColor })
+            }
+          }
+        }
+
+        if (ann.kind === 'draw') {
+          for (let i = 1; i < ann.points.length; i += 1) {
+            const prev = ann.points[i - 1]
+            const curr = ann.points[i]
+
+            page.drawLine({
+              start: {
+                x: prev.x * scaleX,
+                y: pageHeight - prev.y * scaleY,
+              },
+              end: {
+                x: curr.x * scaleX,
+                y: pageHeight - curr.y * scaleY,
+              },
+              thickness: ann.strokeW * ((scaleX + scaleY) / 2),
+              color: cssColorToPdfColor(ann.color),
+            })
+          }
+        }
+
+        if (ann.kind === 'image' || ann.kind === 'signature') {
+          const imageBytes = dataUrlToBytes(ann.src)
+          const image = ann.src.includes('image/png')
+            ? await outputDoc.embedPng(imageBytes)
+            : await outputDoc.embedJpg(imageBytes)
+
+          page.drawImage(image, {
+            x,
+            y,
+            width: w,
+            height: h,
+          })
+        }
+      }
+
+      const editedBytes = await outputDoc.save()
+      downloadPdfBytes(editedBytes, `edited_${file.name}`)
+      addToast('success', 'Edited PDF downloaded!')
+    } catch (error) {
+      console.error(error)
+      addToast('error', 'Could not export edited PDF.')
+    }
   }
 
   useEffect(() => {
@@ -1122,8 +1414,8 @@ export default function EditorPage() {
             <button onClick={() => setCurrentPage(p => Math.min(numPages, p + 1))} disabled={currentPage === numPages} className="p-1.5 rounded hover:bg-black/[0.06] text-[#6B6B67] dark:text-[#A8A89F] disabled:opacity-30"><ChevronRight size={14} /></button>
 
             <div className="ml-auto flex gap-1.5">
-              <button onClick={() => addToast('success', 'Saved!')} className="btn-ghost flex items-center gap-1 py-1.5 px-3 text-xs"><Save size={13} />Save</button>
-              <button onClick={() => { const a = document.createElement('a'); a.href = file.url!; a.download = file.name; a.click() }} className="btn-primary flex items-center gap-1.5 py-1.5 px-3 text-xs"><Download size={13} />Download</button>
+              <button onClick={handleDownloadEditedPdf} className="btn-ghost flex items-center gap-1 py-1.5 px-3 text-xs"><Save size={13} />Save</button>
+              <button onClick={handleDownloadEditedPdf} className="btn-primary flex items-center gap-1.5 py-1.5 px-3 text-xs"><Download size={13} />Download</button>
             </div>
           </div>
 
@@ -1394,10 +1686,10 @@ export default function EditorPage() {
             </AnimatePresence>
 
             <div className="mt-3 space-y-2">
-              <button onClick={() => { const a = document.createElement('a'); a.href = file.url!; a.download = file.name; a.click(); addToast('success', 'Downloading...') }} className="btn-primary w-full py-2.5 text-sm flex items-center justify-center gap-2">
+              <button onClick={handleDownloadEditedPdf} className="btn-primary w-full py-2.5 text-sm flex items-center justify-center gap-2">
                 <Download size={14} />Download PDF
               </button>
-              <button onClick={() => addToast('success', 'Saved!')} className="btn-ghost w-full py-2 text-sm flex items-center justify-center gap-1.5">
+              <button onClick={handleDownloadEditedPdf} className="btn-ghost w-full py-2 text-sm flex items-center justify-center gap-1.5">
                 <Save size={14} />Save changes
               </button>
             </div>

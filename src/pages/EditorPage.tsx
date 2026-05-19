@@ -728,10 +728,14 @@ export default function EditorPage() {
         bold: tBold,
         italic: tItal,
       }
+
+      suppressClickClearRef.current = true
+
       push([...anns, a])
       setSel(a.id)
       setEditingId(a.id)
       setTool('select')
+      return
     }
 
     if (tool === 'annotate') {
@@ -1041,7 +1045,23 @@ export default function EditorPage() {
         content = (
           <textarea
             autoFocus
-            defaultValue={a.content}
+            value={a.content}
+            onFocus={() => {
+              setSel(a.id)
+              setEditingId(a.id)
+            }}
+            onChange={(e) => {
+              const value = e.target.value
+              setAnns(prev =>
+                prev.map(x =>
+                  x.id === a.id ? { ...x, content: value } : x
+                )
+              )
+            }}
+            onPointerDown={e => e.stopPropagation()}
+            onMouseDown={e => e.stopPropagation()}
+            onClick={e => e.stopPropagation()}
+            onKeyDown={e => e.stopPropagation()}
             style={{
               ...baseStyle,
               fontSize: a.fontSize * zoom,
@@ -1056,25 +1076,18 @@ export default function EditorPage() {
               resize: 'none',
               overflow: 'hidden',
               cursor: 'text',
+              zIndex: 999,
+              pointerEvents: 'auto',
             }}
-            onPointerDown={e => e.stopPropagation()}
             onBlur={e => {
               const txt = e.currentTarget.value
-              push(anns.map(x => x.id === a.id
-                ? {
-                    ...x,
-                    content: txt,
-                    w: Math.max(x.w, e.currentTarget.offsetWidth / zoom),
-                    h: Math.max(x.h, e.currentTarget.offsetHeight / zoom),
-                  }
-                : x
-              ))
+              push(anns.map(x => x.id === a.id ? { ...x, content: txt } : x))
               setEditingId(null)
             }}
           />
         )
       } else {
-        content = (
+        content = content = (
           <div
             style={{
               ...baseStyle,
@@ -1091,13 +1104,19 @@ export default function EditorPage() {
               overflow: 'hidden',
               minWidth: 30,
               minHeight: a.fontSize * zoom,
+              cursor: 'text',
             }}
-            onPointerDown={e => startMove(a, e)}
-            onDoubleClick={e => {
-              e.stopPropagation()
-              setSel(a.id)
-              setEditingId(a.id)
-            }}
+          onPointerDown={e => {
+            e.stopPropagation()
+            suppressClickClearRef.current = true
+          }}
+
+          onClick={e => {
+            e.stopPropagation()
+            suppressClickClearRef.current = true
+            setSel(a.id)
+            setEditingId(a.id)
+          }}
           >
             {a.content}
           </div>
